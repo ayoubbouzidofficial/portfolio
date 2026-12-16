@@ -78,14 +78,11 @@ collections:
         label: Photo & texts
         file: content/site.json
         fields:
-          - { name: hero_title, label: "Big title on the Home page", widget: string }
-          - { name: hero_subtitle, label: "Sentence under the title", widget: text }
-          - { name: status, label: "Status (next to the green dot)", widget: string }
-          - { name: location, label: Location, widget: string }
-          - { name: photo, label: "Main photo (About page)", widget: image }
-          - { name: avatar, label: "Small round photo (Home page)", widget: image, required: false, hint: "Leave empty to use the main photo." }
-          - { name: about_lead, label: "About: big first sentence", widget: text }
-          - { name: about_text, label: "About: paragraphs", widget: text, hint: "Leave an empty line between paragraphs." }
+          - { name: hero_title, label: "Big quote on the first screen", widget: string }
+          - { name: role, label: "Line under your name", widget: string }
+          - { name: location, label: "Where you live", widget: string }
+          - { name: photo, label: "About photo", widget: image }
+          - { name: avatar, label: "Small round photo (under the quote)", widget: image }
           - { name: whatsapp, label: "WhatsApp number (digits only, with country code)", widget: string, pattern: ['^\+?[0-9 ]{7,20}$', "Only numbers, like 393509413045"] }
           - { name: instagram, label: "Instagram username", widget: string }
           - { name: tiktok, label: "TikTok username", widget: string }

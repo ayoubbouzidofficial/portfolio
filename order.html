@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Start with us · Ayoub Bouzid</title>
+  <meta name="description" content="Tell me about the video you want. I reply on WhatsApp with a price." />
+  <meta name="theme-color" content="#07070a" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Start with us · Ayoub Bouzid" />
+  <meta property="og:image" content="https://ayoub-bouzid.vercel.app/img/share.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body id="top" class="order-page">
+  <canvas class="bg-canvas" id="bg" aria-hidden="true"></canvas>
+  <div class="bg-shade" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+
+  <main id="main">
+    <section class="section order-head">
+      <p class="eyebrow reveal">Let's make your video</p>
+      <h1 class="mega mega-sm reveal">Start with us</h1>
+      <p class="lede reveal">Describe the video you want. I'll read it and send you a price on WhatsApp.</p>
+
+      <!-- ===== The form ===== -->
+      <form class="brief reveal" id="brief" novalidate>
+        <div class="brief-progress" aria-hidden="true"><span id="briefBar"></span></div>
+        <ol class="brief-steps" aria-label="Form steps">
+          <li class="on">You</li><li>Video</li><li>Style</li><li>Timing</li>
+        </ol>
+
+        <fieldset class="brief-page active" data-page="0">
+          <legend>About you</legend>
+          <div class="grid2">
+            <label class="field"><span>Your name *</span><input name="name" required autocomplete="name" placeholder="Marco Rossi" maxlength="80" /></label>
+            <label class="field"><span>WhatsApp number *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+39 …" maxlength="30" /></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Optional" maxlength="120" /></label>
+            <label class="field"><span>Brand / Instagram / TikTok</span><input name="brand" placeholder="@yourbrand" maxlength="120" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="brief-page" data-page="1">
+          <legend>Your video</legend>
+          <div class="field"><span>What kind of editing do you need? *</span>
+            <div class="chips" data-name="type" data-type="checkbox" data-required="1">
+              <button type="button">Reels / TikTok</button><button type="button">YouTube video</button><button type="button">Real estate tour</button><button type="button">Brand promo / ad</button><button type="button">Motion graphics</button><button type="button">Color grading</button><button type="button">Event / wedding</button><button type="button">Other</button>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field"><span>How many videos?</span>
+              <div class="chips" data-name="count" data-type="radio">
+                <button type="button">1</button><button type="button">2–5</button><button type="button">6–10</button><button type="button">Monthly plan</button>
+              </div>
+            </div>
+            <div class="field"><span>Format</span>
+              <div class="chips" data-name="format" data-type="checkbox">
+                <button type="button">Vertical 9:16</button><button type="button">Horizontal 16:9</button><button type="button">Square 1:1</button>
+              </div>
+            </div>
+          </div>
+          <div class="field"><span>Final length of each video</span>
+            <div class="chips" data-name="length" data-type="radio">
+              <button type="button">Under 30 s</button><button type="button">30–60 s</button><button type="button">1–3 min</button><button type="button">3–10 min</button><button type="button">10 min +</button>
+            </div>
+          </div>
+          <div class="field"><span>Your footage</span>
+            <div class="chips" data-name="footage" data-type="radio">
+              <button type="button">Ready to send</button><button type="button">Still filming</button><button type="button">I don't have any yet</button>
+            </div>
+          </div>
+          <label class="field"><span>Link to your footage (Google Drive, WeTransfer…)</span><input name="link" placeholder="https://…" maxlength="300" /></label>
+          <label class="field"><span>Describe the video you want *</span><textarea name="idea" rows="5" required maxlength="1500" placeholder="What is it about, who is it for, where will you post it, what should people feel…"></textarea></label>
+        </fieldset>
+
+        <fieldset class="brief-page" data-page="2">
+          <legend>Style</legend>
+          <div class="field"><span>The vibe you want</span>
+            <div class="chips" data-name="vibe" data-type="checkbox">
+              <button type="button">Cinematic</button><button type="button">Fast &amp; energetic</button><button type="button">Clean &amp; minimal</button><button type="button">Luxury</button><button type="button">Funny / trendy</button><button type="button">Emotional</button><button type="button">You choose</button>
+            </div>
+          </div>
+          <div class="field"><span>What should I add?</span>
+            <div class="chips" data-name="extras" data-type="checkbox">
+              <button type="button">Captions / subtitles</button><button type="button">Music &amp; sound design</button><button type="button">Color grading</button><button type="button">Animated text &amp; titles</button><button type="button">Logo animation</button><button type="button">Thumbnail</button>
+            </div>
+          </div>
+          <div class="field"><span>Caption language</span>
+            <div class="chips" data-name="langs" data-type="checkbox">
+              <button type="button">English</button><button type="button">Italiano</button><button type="button">Français</button><button type="button">العربية</button><button type="button">No captions</button>
+            </div>
+          </div>
+          <label class="field"><span>Videos you like (links to reels, ads, YouTube…)</span><textarea name="refs" rows="3" maxlength="800" placeholder="https://…"></textarea></label>
+        </fieldset>
+
+        <fieldset class="brief-page" data-page="3">
+          <legend>Timing</legend>
+          <div class="field"><span>When do you need it? *</span>
+            <div class="chips" data-name="when" data-type="radio" data-required="1">
+              <button type="button">In 2–3 days</button><button type="button">Within a week</button><button type="button">Within 2 weeks</button><button type="button">No rush</button>
+            </div>
+          </div>
+          <label class="field"><span>Anything else I should know?</span><textarea name="notes" rows="3" maxlength="800" placeholder="Optional"></textarea></label>
+          <p class="brief-terms">💬 I'll read your description and send you the price on WhatsApp. Nothing is paid until we agree.</p>
+        </fieldset>
+
+        <div class="brief-page brief-done" data-page="4">
+          <span class="done-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <h3>Your brief is ready</h3>
+          <p>WhatsApp should have opened with all your answers. Just press <b>send</b>, and I'll reply with a price.</p>
+          <div class="done-actions">
+            <a class="btn btn-light btn-wa" id="briefReopen" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
+            <button class="btn btn-outline" type="button" id="briefCopy">Copy my answers</button>
+          </div>
+          <button class="link" type="button" id="briefNew">Start a new brief</button>
+        </div>
+
+        <p class="brief-error" id="briefError" role="alert" hidden></p>
+        <div class="brief-nav" id="briefNav">
+          <button class="btn btn-outline" type="button" id="briefBack" hidden>← Back</button>
+          <span class="brief-count" id="briefCount">1 / 4</span>
+          <button class="btn btn-light" type="button" id="briefNext">Next →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== How it works + payments (under the form) ===== -->
+    <section class="section how" id="how">
+      <div class="sub-head reveal"><span>01</span><h3>How it works</h3></div>
+      <ol class="flow">
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">01</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span></div>
+          <h3>You fill the form</h3>
+          <p>You describe the video you want: the type of edit, your style, your footage and your deadline.</p>
+        </li>
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">02</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/></svg></span></div>
+          <h3>Price on WhatsApp</h3>
+          <p>I reply to your WhatsApp, we talk about the video, and I send you the price.</p>
+        </li>
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">03</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span></div>
+          <h3>50% to start</h3>
+          <p>You pay half of the price. As soon as it arrives, I start editing your video.</p>
+        </li>
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">04</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span></div>
+          <h3>I edit your video</h3>
+          <p>Cuts, rhythm, sound, color, captions and motion. Then I send you the first version.</p>
+        </li>
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">05</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div>
+          <h3>Your changes</h3>
+          <p>Love it? Perfect. Want changes? The first <b>2 rounds of changes are free</b>. Extra rounds after that are paid.</p>
+        </li>
+        <li class="flow-step reveal">
+          <div class="flow-top"><span class="flow-num">06</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span></div>
+          <h3>50% &amp; delivery</h3>
+          <p>You pay the second half, and you get your final video in full quality, ready to post.</p>
+        </li>
+      </ol>
+
+      <div class="sub-head reveal" id="payments"><span>02</span><h3>How payment works</h3></div>
+      <div class="pay reveal">
+        <div class="pay-bar" aria-hidden="true">
+          <span class="pay-half one"><b>50%</b> before I start</span>
+          <span class="pay-half two"><b>50%</b> on delivery</span>
+        </div>
+        <ul class="pay-list">
+          <li><b>Price on WhatsApp.</b> You describe your video, and I send you a clear price before anything is paid.</li>
+          <li><b>Half up front.</b> I start editing once the first 50% is paid.</li>
+          <li><b>Half on delivery.</b> You pay the other 50% when the video is finished, then you get the final file.</li>
+          <li><b>2 free rounds of changes.</b> Any extra round of changes after that is paid separately.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Contact footer ===== -->
+  <footer class="site-foot" id="contact">
+    <div class="foot-top">
+      <div>
+        <p class="eyebrow">Questions first?</p>
+        <h2 class="foot-title">Let's talk</h2>
+        <a class="btn btn-light btn-lg" href="#top">Back to the form ↑</a>
+      </div>
+      <ul class="foot-links">
+        <li><a data-link="whatsapp" href="https://wa.me/393509413045" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small data-cms-phone>+39 350 941 3045</small><i>↗</i></a></li>
+        <li><a data-link="instagram" href="https://www.instagram.com/ayoub.json/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@<b data-cms="instagram">ayoub.json</b></small><i>↗</i></a></li>
+        <li><a data-link="tiktok" href="https://www.tiktok.com/@ayoub.json" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@<b data-cms="tiktok">ayoub.json</b></small><i>↗</i></a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Ayoub Bouzid</span>
+      <span data-cms="location">Imperia, Italy</span>
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <script src="bg.js?v=8"></script>
+  <script src="main.js?v=8"></script>
+</body>
+</html>

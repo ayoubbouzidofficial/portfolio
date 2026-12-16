@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ayoub Bouzid — Video Editor</title>
-  <meta name="description" content="Ayoub Bouzid is a video editor based in Imperia, Italy. Short-form edits, real estate and brand videos, motion graphics and color grading." />
-  <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="You imagine it. I edit it. Ayoub Bouzid is a video editor based in Imperia, Italy: short-form, brand and real estate videos, motion graphics and color grading." />
+  <meta name="theme-color" content="#07070a" />
+  <meta name="color-scheme" content="dark" />
   <meta property="og:title" content="Ayoub Bouzid — Video Editor" />
-  <meta property="og:description" content="Short-form edits, brand videos and motion graphics that make people stop scrolling." />
+  <meta property="og:description" content="You imagine it. I edit it." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://ayoub-bouzid.vercel.app/img/share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -16,61 +16,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="theme.js?v=7"></script>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
-<body>
+<body id="top">
+  <canvas class="bg-canvas" id="bg" aria-hidden="true"></canvas>
+  <div class="bg-shade" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ===== Top bar ===== -->
-  <header class="topbar" id="top">
-    <a class="logo" href="#home" aria-label="Ayoub Bouzid, home">ab<span>.</span></a>
-
-    <div class="top-actions">
-      <div class="translate">
-        <button class="icon-btn" id="translateBtn" aria-haspopup="true" aria-expanded="false" aria-label="Translate this page" title="Translate">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
-          <span class="btn-label">EN</span>
-        </button>
-        <ul class="translate-menu" id="translateMenu" role="menu" hidden></ul>
-      </div>
-      <button class="icon-btn" id="themeBtn" aria-label="Switch dark / light mode" title="Dark / light mode">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
-      <a class="btn btn-dark" href="#start">Hire me</a>
-    </div>
-  </header>
-
-  <!-- ===== Tabs (one page per tab) ===== -->
-  <nav class="tabs" aria-label="Sections">
-    <div class="tabs-inner">
-      <a class="tab" href="#home" data-tab="home"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</span></a>
-      <a class="tab" href="#about" data-tab="about"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>About</span></a>
-      <a class="tab" href="#start" data-tab="start"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>Start with us</span></a>
-    </div>
-  </nav>
-
   <main id="main">
-    <!-- ================= HOME ================= -->
-    <section class="hero panel" id="home" data-title="Video Editor">
-      <div class="meta-row reveal">
-        <span>Status <b class="dot"></b> <span data-cms="status">Available for work</span></span>
-        <span class="chip" id="today">—</span>
-        <span data-cms="location">Imperia, Italy</span>
+    <!-- ===== First screen: the quote ===== -->
+    <section class="hero">
+      <h1 class="quote reveal" data-cms="hero_title">You imagine it. I edit it.</h1>
+
+      <div class="me reveal">
+        <img class="me-pic" data-cms-img="avatar" src="img/me-sm.jpg" alt="Ayoub Bouzid" width="64" height="64" />
+        <div class="me-txt">
+          <b>Ayoub Bouzid</b>
+          <span data-cms="role">Video Editor</span>
+        </div>
       </div>
-
-      <h1 class="mega hero-title reveal" data-cms="hero_title">Video Editor</h1>
-
-      <ul class="byline reveal">
-        <li><img class="avatar avatar-img" data-cms-img="avatar" src="img/me-sm.jpg" alt="Ayoub Bouzid" width="34" height="34" /><span class="u">Ayoub Bouzid</span><sup>PRO</sup></li>
-        <li><span class="avatar rec" aria-hidden="true"><i></i></span><span class="u">Premiere · After Effects · DaVinci</span></li>
-      </ul>
-
-      <p class="lede hero-sub reveal" data-cms="hero_subtitle">Short-form edits, brand videos and motion graphics that make people stop scrolling.</p>
 
       <div class="hire-wrap reveal">
-        <a class="hire" href="#start" id="hireBtn">
+        <a class="hire" href="order.html" id="hireBtn">
           <span class="hire-glow" aria-hidden="true"></span>
           <span class="hire-in">
             <span class="hire-dot" aria-hidden="true"></span>
@@ -80,335 +47,74 @@
         </a>
         <a class="see-work" href="#work">or watch my work ↓</a>
       </div>
+    </section>
 
-      <!-- Floating editor window with the showreel -->
-      <div class="showcase reveal">
-        <div class="showcase-bg" aria-hidden="true">
-          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-        </div>
-        <div class="waves" aria-hidden="true"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div>
-        <div class="term-float">
-          <div class="terminal editor" role="img" aria-label="A video editing timeline playing my showreel">
-            <div class="term-bar"><i></i><i></i><i></i><span>showreel_final_v3.prproj</span></div>
-            <div class="ed-body">
-              <div class="ed-preview" id="reelBox">
-                <div class="ed-placeholder" aria-hidden="true"><b>Showreel</b><span>Cut · Color · Motion</span></div>
-                <span class="ed-rec"><i></i>REC</span>
-                <span class="ed-tc" id="timecode">00:00:00:00</span>
-              </div>
-              <div class="ed-timeline" aria-hidden="true">
-                <div class="ed-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span></div>
-                <div class="ed-track"><em>V2</em><div class="ed-lane"><b class="c-t" style="left:12%;width:16%">TITLE</b><b class="c-t" style="left:58%;width:14%">CTA</b></div></div>
-                <div class="ed-track"><em>V1</em><div class="ed-lane"><b class="c-v" style="left:0;width:22%"></b><b class="c-v2" style="left:22.6%;width:18%"></b><b class="c-v" style="left:41.2%;width:26%"></b><b class="c-v2" style="left:67.8%;width:32%"></b></div></div>
-                <div class="ed-track"><em>A1</em><div class="ed-lane"><b class="c-a" style="left:0;width:100%"><span class="wave-bars"></span></b></div></div>
-                <span class="ed-head"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="showcase-tag">Cut <span>→</span> Color <span>→</span> Motion</p>
+    <!-- ===== Tools strip ===== -->
+    <div class="tools reveal" aria-label="Tools I use">
+      <div class="tools-track" id="toolsTrack">
+        <span class="tool"><i class="ti ti-pr">Pr</i>Premiere Pro</span>
+        <span class="tool"><i class="ti ti-ae">Ae</i>After Effects</span>
+        <span class="tool"><i class="ti ti-dv"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10.5" r="6.2" fill="#ff5a4e"/><circle cx="10.6" cy="19.8" r="6.2" fill="#2fbf71" style="mix-blend-mode:screen"/><circle cx="21.4" cy="19.8" r="6.2" fill="#3d8bff" style="mix-blend-mode:screen"/></svg></i>DaVinci Resolve</span>
+        <span class="tool"><i class="ti ti-cl"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M16 5v8M16 19v8M5 16h8M19 16h8M8.2 8.2l5.6 5.6M18.2 18.2l5.6 5.6M23.8 8.2l-5.6 5.6M13.8 18.2l-5.6 5.6"/></g></svg></i>Claude</span>
       </div>
+    </div>
 
-      <!-- Tools strip -->
-      <div class="tools reveal" aria-label="Tools I use">
-        <div class="tools-track" id="toolsTrack">
-          <span class="tool"><i class="ti ti-pr">Pr</i>Premiere Pro</span>
-          <span class="tool"><i class="ti ti-ae">Ae</i>After Effects</span>
-          <span class="tool"><i class="ti ti-dv"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10.5" r="6.2" fill="#ff5a4e"/><circle cx="10.6" cy="19.8" r="6.2" fill="#2fbf71" style="mix-blend-mode:screen"/><circle cx="21.4" cy="19.8" r="6.2" fill="#3d8bff" style="mix-blend-mode:screen"/></svg></i>DaVinci Resolve</span>
-          <span class="tool"><i class="ti ti-cl"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M16 5v8M16 19v8M5 16h8M19 16h8M8.2 8.2l5.6 5.6M18.2 18.2l5.6 5.6M23.8 8.2l-5.6 5.6M13.8 18.2l-5.6 5.6"/></g></svg></i>Claude</span>
-        </div>
-      </div>
+    <!-- ===== My Work ===== -->
+    <section class="section" id="work">
+      <p class="eyebrow reveal">Selected</p>
+      <h2 class="mega mega-sm reveal">My Work<span class="spark" aria-hidden="true">✦</span></h2>
+      <p class="lede reveal">Tap a video to watch it with sound.</p>
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter videos"></div>
+      <div class="clips" id="clips"></div>
 
-      <!-- Work -->
-      <div class="home-block" id="work">
-        <p class="eyebrow reveal">Selected</p>
-        <h2 class="mega mega-sm reveal">My clips<span class="spark" aria-hidden="true">✦</span></h2>
-        <p class="lede reveal">Tap a clip to watch it with sound.</p>
-        <div class="filters reveal" id="filters" role="tablist" aria-label="Filter clips"></div>
-        <div class="clips" id="clips"></div>
-      </div>
-
-      <!-- Services -->
-      <div class="home-block" id="services">
-        <p class="eyebrow reveal">What I do</p>
-        <h2 class="mega mega-sm reveal">Services</h2>
-        <p class="lede reveal">From raw footage to a video people actually watch to the end.</p>
-        <div class="services">
-          <article class="service reveal">
-            <span class="num">01</span>
-            <h3>Short-form<br />Reels &amp; TikTok</h3>
-            <p>Vertical edits with strong hooks, fast pacing, captions, sound design and trends that fit your brand.</p>
-            <ul class="tags"><li>9:16</li><li>Hooks</li><li>Captions</li><li>Trends</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="num">02</span>
-            <h3>Real estate<br />&amp; brand videos</h3>
-            <p>Property tours and promo videos for businesses: smooth cuts, music, clean titles and a clear call to action.</p>
-            <ul class="tags"><li>Property tours</li><li>Promos</li><li>Ads</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="num">03</span>
-            <h3>Motion<br />graphics</h3>
-            <p>Animated titles, kinetic text, logo reveals and lower thirds made in After Effects.</p>
-            <ul class="tags"><li>After Effects</li><li>Titles</li><li>Logo animation</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="num">04</span>
-            <h3>Color grading<br />&amp; YouTube</h3>
-            <p>Long-form YouTube editing and a cinematic color grade in DaVinci Resolve, so your footage looks its best.</p>
-            <ul class="tags"><li>DaVinci</li><li>Long-form</li><li>Cinematic look</li></ul>
-          </article>
-        </div>
-        <div class="hero-cta reveal">
-          <a class="btn btn-dark btn-lg" href="#start">Start with us</a>
-          <a class="btn btn-outline btn-lg" href="#contact">Ask a question</a>
-        </div>
+      <div class="hero-cta reveal">
+        <a class="btn btn-light btn-lg" href="order.html">Start with us</a>
+        <a class="btn btn-outline btn-lg" href="#contact">Ask a question</a>
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="section panel" id="about" data-title="About">
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
       <p class="eyebrow reveal">Who I am</p>
       <h2 class="mega mega-sm reveal">About</h2>
-
-      <div class="about">
-        <div class="about-card reveal">
-          <img class="about-photo" data-cms-img="photo" src="img/me.jpg" alt="Ayoub Bouzid looking over the city at sunset" loading="lazy" width="782" height="900" />
-          <span class="about-name">Ayoub<br />Bouzid</span>
-          <dl>
-            <div><dt>From</dt><dd>Algeria</dd></div>
-            <div><dt>Based in</dt><dd>Imperia, Italy</dd></div>
-            <div><dt>Studying</dt><dd>Computer Engineering, UniGe</dd></div>
-            <div><dt>Speaks</dt><dd>Arabic · French · English · Spanish</dd></div>
-          </dl>
-        </div>
-        <div class="about-text reveal" id="aboutText">
-          <p class="big" data-cms="about_lead">I'm Ayoub, an Algerian engineering student in Italy who builds with code, AI and a creative eye.</p>
-          <div data-cms-paras="about_text">
-            <p>I come from a mathematics background, I started out in electrical and electronic engineering in Algeria, and I'm now studying Computer Engineering at the University of Genoa, on the Imperia campus.</p>
-            <p>I call myself a vibe coder: I use AI tools like Claude Code as a fast teammate, and I stay the one who decides. I describe what I want, test it, break it and fix it until it works properly on every screen.</p>
-            <p>I also bring a second skill set: I've been editing videos and motion graphics since 2022. So the things I build don't just work, they look and feel good too.</p>
+      <div class="about-min reveal">
+        <img class="about-pic" data-cms-img="photo" src="img/about.jpg" alt="Ayoub Bouzid" loading="lazy" width="782" height="900" />
+        <div class="about-info">
+          <h3 class="about-name">Ayoub<br />Bouzid</h3>
+          <p class="about-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-cms="location">Imperia, Italy</span></p>
+          <div class="about-socials">
+            <a class="pill" data-link="instagram" href="https://www.instagram.com/ayoub.json/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a>
+            <a class="pill" data-link="tiktok" href="https://www.tiktok.com/@ayoub.json" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok</a>
+            <a class="pill" data-link="whatsapp" href="https://wa.me/393509413045" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/></svg>WhatsApp</a>
           </div>
         </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat reveal"><b>20<small>/20</small></b><span>Mathematics in the Algerian Baccalaureate</span></div>
-        <div class="stat reveal"><b>4<small>+</small></b><span>Languages I speak, and learning Italian</span></div>
-        <div class="stat reveal"><b>2022</b><span>Editing videos &amp; motion graphics since</span></div>
-        <div class="stat reveal"><b>10K<small>+</small></b><span>Followers on my TikTok</span></div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-block reveal">
-          <h3>Journey</h3>
-          <ol class="timeline">
-            <li><span class="t-when">Algeria</span><b>Baccalaureate, Mathematics stream</b><p>17.20/20 overall, with 20/20 in Mathematics and 18/20 in Physics.</p></li>
-            <li><span class="t-when">Algeria</span><b>IGEE, Boudouaou</b><p>Electrical &amp; Electronic Engineering. Joined the IEEE student club.</p></li>
-            <li><span class="t-when">Italy · now</span><b>University of Genoa, Imperia</b><p>Bachelor's in Computer Engineering. Interested in AI, software and hardware.</p></li>
-          </ol>
-        </div>
-        <div class="about-block reveal">
-          <h3>Toolbox</h3>
-          <div class="toolbox">
-            <div><h4>Code</h4><ul class="tags"><li>Python</li><li>C++</li><li>TypeScript</li><li>HTML/CSS/JS</li><li>Git &amp; GitHub</li></ul></div>
-            <div><h4>AI</h4><ul class="tags"><li>Claude Code</li><li>OpenCode</li><li>Ollama</li><li>MCP</li></ul></div>
-            <div><h4>Ship</h4><ul class="tags"><li>Vercel</li><li>Linux / Ubuntu</li><li>Windows</li></ul></div>
-            <div><h4>Create</h4><ul class="tags"><li>After Effects</li><li>Premiere Pro</li><li>DaVinci Resolve</li></ul></div>
-          </div>
-          <h3 class="mt">How I think</h3>
-          <p class="think">I learn by connecting new ideas to what I already understand, from how latches and clock edges work inside a CPU to how a whole app fits together. I like seeing the full mechanism, not just memorizing parts.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= START WITH US ================= -->
-    <section class="section panel" id="start" data-title="Start with us">
-      <p class="eyebrow reveal">Let's make your video</p>
-      <h2 class="mega mega-sm reveal">Start with us</h2>
-      <p class="lede reveal">How it works, how you pay, and a short form to tell me about your video.</p>
-
-      <!-- Process -->
-      <div class="sub-head reveal" id="process"><span>01</span><h3>How it works</h3></div>
-      <ol class="flow">
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">01</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span></div>
-          <h3>You fill the form</h3>
-          <p>Tell me what kind of edit you need, your style, your footage and your deadline. It takes about 3 minutes.</p>
-          <a class="flow-link" href="#brief">Fill the form ↓</a>
-        </li>
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">02</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/></svg></span></div>
-          <h3>We talk on WhatsApp</h3>
-          <p>I reply to your WhatsApp and we discuss the video together: the idea, the style, the deadline and the price.</p>
-        </li>
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">03</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span></div>
-          <h3>50% to start</h3>
-          <p>You pay half of the price up front. As soon as it arrives, I start working on your video.</p>
-        </li>
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">04</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span></div>
-          <h3>I edit your video</h3>
-          <p>Cuts, rhythm, sound, color, captions and motion. I send you the first version to watch.</p>
-        </li>
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">05</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div>
-          <h3>Your changes</h3>
-          <p>Love it? Perfect. Want changes? Your first <b>2 rounds of changes are free</b>. Extra rounds after that are paid.</p>
-        </li>
-        <li class="flow-step reveal">
-          <div class="flow-top"><span class="flow-num">06</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span></div>
-          <h3>50% &amp; delivery</h3>
-          <p>You pay the second half, and you get your final video in full quality, ready to post.</p>
-        </li>
-      </ol>
-
-      <!-- Payments -->
-      <div class="sub-head reveal" id="payments"><span>02</span><h3>How payment works</h3></div>
-      <div class="pay reveal">
-        <div class="pay-bar" aria-hidden="true">
-          <span class="pay-half one"><b>50%</b> before I start</span>
-          <span class="pay-half two"><b>50%</b> on delivery</span>
-        </div>
-        <ul class="pay-list">
-          <li><b>Half up front.</b> I start editing once the first 50% is paid.</li>
-          <li><b>Half on delivery.</b> You pay the other 50% when the video is finished, then you get the final file.</li>
-          <li><b>2 free rounds of changes.</b> Any extra round of changes after that is paid separately.</li>
-          <li><b>Clear price first.</b> We agree on the price on WhatsApp before anything is paid.</li>
-        </ul>
-      </div>
-
-      <!-- Form -->
-      <div class="sub-head reveal" id="form"><span>03</span><h3>Tell me about your video</h3></div>
-      <form class="brief reveal" id="brief" novalidate>
-        <div class="brief-progress" aria-hidden="true"><span id="briefBar"></span></div>
-        <ol class="brief-steps" aria-label="Form steps">
-          <li class="on">You</li><li>Video</li><li>Style</li><li>Timing</li>
-        </ol>
-
-        <fieldset class="brief-page active" data-page="0">
-          <legend>About you</legend>
-          <div class="grid2">
-            <label class="field"><span>Your name *</span><input name="name" required autocomplete="name" placeholder="Marco Rossi" maxlength="80" /></label>
-            <label class="field"><span>WhatsApp number *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+39 …" maxlength="30" /></label>
-            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Optional" maxlength="120" /></label>
-            <label class="field"><span>Brand / Instagram / TikTok</span><input name="brand" placeholder="@yourbrand" maxlength="120" /></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="brief-page" data-page="1">
-          <legend>Your video</legend>
-          <div class="field"><span>What kind of editing do you need? *</span>
-            <div class="chips" data-name="type" data-type="checkbox" data-required="1">
-              <button type="button">Reels / TikTok</button><button type="button">YouTube video</button><button type="button">Real estate tour</button><button type="button">Brand promo / ad</button><button type="button">Motion graphics</button><button type="button">Color grading</button><button type="button">Event / wedding</button><button type="button">Other</button>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><span>How many videos?</span>
-              <div class="chips" data-name="count" data-type="radio">
-                <button type="button">1</button><button type="button">2–5</button><button type="button">6–10</button><button type="button">Monthly plan</button>
-              </div>
-            </div>
-            <div class="field"><span>Format</span>
-              <div class="chips" data-name="format" data-type="checkbox">
-                <button type="button">Vertical 9:16</button><button type="button">Horizontal 16:9</button><button type="button">Square 1:1</button>
-              </div>
-            </div>
-          </div>
-          <div class="field"><span>Final length of each video</span>
-            <div class="chips" data-name="length" data-type="radio">
-              <button type="button">Under 30 s</button><button type="button">30–60 s</button><button type="button">1–3 min</button><button type="button">3–10 min</button><button type="button">10 min +</button>
-            </div>
-          </div>
-          <div class="field"><span>Your footage</span>
-            <div class="chips" data-name="footage" data-type="radio">
-              <button type="button">Ready to send</button><button type="button">Still filming</button><button type="button">I don't have any yet</button>
-            </div>
-          </div>
-          <label class="field"><span>Link to your footage (Google Drive, WeTransfer…)</span><input name="link" placeholder="https://…" maxlength="300" /></label>
-          <label class="field"><span>Describe the video you want *</span><textarea name="idea" rows="4" required maxlength="1500" placeholder="What is it about, who is it for, where will you post it…"></textarea></label>
-        </fieldset>
-
-        <fieldset class="brief-page" data-page="2">
-          <legend>Style</legend>
-          <div class="field"><span>The vibe you want</span>
-            <div class="chips" data-name="vibe" data-type="checkbox">
-              <button type="button">Cinematic</button><button type="button">Fast &amp; energetic</button><button type="button">Clean &amp; minimal</button><button type="button">Luxury</button><button type="button">Funny / trendy</button><button type="button">Emotional</button><button type="button">You choose</button>
-            </div>
-          </div>
-          <div class="field"><span>What should I add?</span>
-            <div class="chips" data-name="extras" data-type="checkbox">
-              <button type="button">Captions / subtitles</button><button type="button">Music &amp; sound design</button><button type="button">Color grading</button><button type="button">Animated text &amp; titles</button><button type="button">Logo animation</button><button type="button">Thumbnail</button>
-            </div>
-          </div>
-          <div class="field"><span>Caption language</span>
-            <div class="chips" data-name="langs" data-type="checkbox">
-              <button type="button">English</button><button type="button">Italiano</button><button type="button">Français</button><button type="button">العربية</button><button type="button">No captions</button>
-            </div>
-          </div>
-          <label class="field"><span>Videos you like (links to reels, ads, YouTube…)</span><textarea name="refs" rows="3" maxlength="800" placeholder="https://…"></textarea></label>
-        </fieldset>
-
-        <fieldset class="brief-page" data-page="3">
-          <legend>Timing &amp; budget</legend>
-          <div class="field"><span>When do you need it? *</span>
-            <div class="chips" data-name="when" data-type="radio" data-required="1">
-              <button type="button">In 2–3 days</button><button type="button">Within a week</button><button type="button">Within 2 weeks</button><button type="button">No rush</button>
-            </div>
-          </div>
-          <div class="field"><span>Budget</span>
-            <div class="chips" data-name="budget" data-type="radio">
-              <button type="button">Under €50</button><button type="button">€50–150</button><button type="button">€150–300</button><button type="button">€300+</button><button type="button">I'd like a quote</button>
-            </div>
-          </div>
-          <label class="field"><span>Anything else I should know?</span><textarea name="notes" rows="3" maxlength="800" placeholder="Optional"></textarea></label>
-          <p class="brief-terms">By sending, you agree to the payment terms: 50% before I start, 50% on delivery, 2 free rounds of changes.</p>
-        </fieldset>
-
-        <div class="brief-page brief-done" data-page="4">
-          <span class="done-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          <h3>Your brief is ready</h3>
-          <p>WhatsApp should have opened with all your answers. Just press <b>send</b>, and I'll reply to talk about your video.</p>
-          <div class="done-actions">
-            <a class="btn btn-dark btn-wa" id="briefReopen" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
-            <button class="btn btn-outline" type="button" id="briefCopy">Copy my answers</button>
-          </div>
-          <button class="link" type="button" id="briefNew">Start a new brief</button>
-        </div>
-
-        <p class="brief-error" id="briefError" role="alert" hidden></p>
-        <div class="brief-nav" id="briefNav">
-          <button class="btn btn-outline" type="button" id="briefBack" hidden>← Back</button>
-          <span class="brief-count" id="briefCount">1 / 4</span>
-          <button class="btn btn-dark" type="button" id="briefNext">Next →</button>
-        </div>
-      </form>
-
-      <!-- Contact -->
-      <div class="sub-head reveal" id="contact"><span>04</span><h3>Contact</h3></div>
-      <div class="socials">
-        <a class="social s-wa reveal" id="waBtn" href="https://wa.me/393509413045" target="_blank" rel="noopener noreferrer">
-          <span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.6 2.1 4.9 4.6 5.6l1.1-1.1 2 .9c-.2 1.2-1.2 1.9-2.4 1.8C10.6 15.4 8 12.7 7.8 9.1c0-1.2.7-2.1 1.8-2.3l.8 2z"/></svg></span>
-          <span class="s-txt"><b>WhatsApp</b><small id="waNumber">+39 350 941 3045</small></span>
-          <span class="s-go" aria-hidden="true">→</span>
-        </a>
-        <a class="social s-ig reveal" id="igBtn" href="https://www.instagram.com/ayoub.json/" target="_blank" rel="noopener noreferrer">
-          <span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></span>
-          <span class="s-txt"><b>Instagram</b><small>@<span data-cms="instagram">ayoub.json</span></small></span>
-          <span class="s-go" aria-hidden="true">→</span>
-        </a>
-        <a class="social s-tt reveal" id="ttBtn" href="https://www.tiktok.com/@ayoub.json" target="_blank" rel="noopener noreferrer">
-          <span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></span>
-          <span class="s-txt"><b>TikTok</b><small>@<span data-cms="tiktok">ayoub.json</span> · 10K+ followers</small></span>
-          <span class="s-go" aria-hidden="true">→</span>
-        </a>
       </div>
     </section>
   </main>
 
-  <!-- Clip player (opens when a clip is tapped) -->
-  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Clip player" hidden>
+  <!-- ===== Contact footer ===== -->
+  <footer class="site-foot" id="contact">
+    <div class="foot-top">
+      <div>
+        <p class="eyebrow">Got a video in mind?</p>
+        <h2 class="foot-title">Let's talk</h2>
+        <a class="btn btn-light btn-lg" href="order.html">Start with us →</a>
+      </div>
+      <ul class="foot-links">
+        <li><a data-link="whatsapp" href="https://wa.me/393509413045" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small data-cms-phone>+39 350 941 3045</small><i>↗</i></a></li>
+        <li><a data-link="instagram" href="https://www.instagram.com/ayoub.json/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@<b data-cms="instagram">ayoub.json</b></small><i>↗</i></a></li>
+        <li><a data-link="tiktok" href="https://www.tiktok.com/@ayoub.json" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@<b data-cms="tiktok">ayoub.json</b></small><i>↗</i></a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Ayoub Bouzid</span>
+      <span data-cms="location">Imperia, Italy</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Video player (opens when a video is tapped) -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden>
     <button class="player-close" id="playerClose" aria-label="Close">✕</button>
     <div class="player-box">
       <video id="playerVideo" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
@@ -416,15 +122,11 @@
     </div>
   </div>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Ayoub Bouzid</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-
   <a class="to-top" href="#top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </a>
 
-  <script src="main.js?v=7"></script>
+  <script src="bg.js?v=8"></script>
+  <script src="main.js?v=8"></script>
 </body>
 </html>
