@@ -195,8 +195,19 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ===== Reveal on scroll ===== */
+// Blocks that come into view together rise one after another (a short stagger).
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  let k = 0;
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    const d = Math.min(k++, 6) * 0.09;
+    el.style.setProperty("--d", d + "s");
+    el.classList.add("in");
+    io.unobserve(el);
+    // Drop the delay afterwards, so hover effects stay instant.
+    setTimeout(() => el.style.removeProperty("--d"), (d + 1) * 1000);
+  });
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 $$(".reveal").forEach((el) => io.observe(el));
 
@@ -208,12 +219,11 @@ let currentTab = null;
 function showTab(id, instant) {
   if (!order.includes(id)) id = "overview";
   if (id === currentTab) return;
-  const prev = order.indexOf(currentTab);
-  const next = order.indexOf(id);
   panels.forEach((p) => {
     const on = p.id === id;
     p.classList.toggle("active", on);
-    p.classList.toggle("from-left", on && prev > next);
+    // Replay the rise each time a page is opened.
+    if (on && !instant && !reduceMotion) $$(".reveal", p).forEach((el) => { el.classList.remove("in"); io.observe(el); });
   });
   tabs.forEach((t) => {
     const on = t.dataset.tab === id;

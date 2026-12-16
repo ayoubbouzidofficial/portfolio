@@ -318,10 +318,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
 /* ---------- Panels: one page per tab, slide in horizontally ---------- */
 .panel { display: none; }
-.panel.active { display: block; animation: panelIn .55s var(--ease) both; }
-.panel.from-left.active { animation-name: panelInLeft; }
-@keyframes panelIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
-@keyframes panelInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+.panel.active { display: block; animation: panelIn .7s var(--ease) both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: clamp(26px, 4vw, 40px); }
 
 .to-top { position: fixed; z-index: 45; left: var(--pad); bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 10px; display: grid; place-items: center; background: var(--inv-bg); color: var(--inv-fg); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .3s, transform .3s var(--ease); }
@@ -329,7 +327,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .to-top svg { width: 20px; height: 20px; }
 
 /* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal { opacity: 0; transform: translateY(60px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
