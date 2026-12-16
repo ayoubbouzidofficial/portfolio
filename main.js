@@ -3,6 +3,8 @@ const CONFIG = {
   // WhatsApp number in international format, digits only (no +, no spaces).
   whatsapp: "393509413045",
   whatsappMessage: "Hi Ayoub! I saw your portfolio and I have a project idea:",
+  // Link to your Google Form (Process, step 1). Left empty, those buttons open WhatsApp.
+  formUrl: "",
   // Optional public email, shown as an extra button when filled in.
   email: "",
   github: "https://github.com/ayoubbouzidofficial"
@@ -26,9 +28,9 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 /* ===== Small details ===== */
 $("#year").textContent = new Date().getFullYear();
 $("#today").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-if (CONFIG.whatsapp) {
-  $("#waBtn").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
-}
+const waLink = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
+if (CONFIG.whatsapp) $("#waBtn").href = waLink;
+["#formBtn", "#formBtn2"].forEach((s) => { $(s).href = CONFIG.formUrl || waLink; });
 if (CONFIG.email) {
   const b = document.createElement("a");
   b.className = "btn btn-outline btn-lg";

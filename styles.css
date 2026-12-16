@@ -373,3 +373,41 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Process: 6-step flow ---------- */
+.flow { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; counter-reset: none; }
+.flow-step { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 22px 24px; transition: transform .35s var(--ease), border-color .35s; }
+.flow-step:hover { transform: translateY(-4px); border-color: var(--fg); }
+.flow-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+.flow-num { font-size: 44px; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--fg-2); }
+.flow-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--inv-bg); color: var(--inv-fg); }
+.flow-icon svg { width: 21px; height: 21px; }
+.flow-step:first-child .flow-icon { background: #fd8c73; color: #111; }
+.flow-step:last-child .flow-icon { background: #2ecc71; color: #0b2e17; }
+.flow-step h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.flow-step p { margin: 0; color: var(--fg-2); font-size: 14.5px; }
+.flow-link { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; border-bottom: 1.5px solid currentColor; }
+
+/* ---------- About: stats, journey, toolbox ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(24px, 3vw, 40px); text-align: left; }
+.stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; }
+.stat b { display: block; font-size: clamp(38px, 4vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.stat small { font-size: .45em; color: var(--fg-2); margin-left: 2px; }
+.stat span { display: block; margin-top: 10px; color: var(--fg-2); font-size: 14px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; text-align: left; }
+.about-block { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 32px); }
+.about-block h3 { margin: 0 0 18px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.about-block h3.mt { margin-top: 28px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--fg-2); }
+.timeline li:last-child::before { background: #fd8c73; border-color: #fd8c73; }
+.t-when { display: block; font-family: var(--mono); font-size: 12px; color: var(--fg-2); margin-bottom: 2px; }
+.timeline b { font-size: 17px; font-weight: 600; }
+.timeline p { margin: 4px 0 0; color: var(--fg-2); font-size: 14.5px; }
+.toolbox { display: grid; gap: 14px; }
+.toolbox h4 { margin: 0 0 7px; font-size: 13px; font-weight: 500; color: var(--fg-2); text-transform: uppercase; letter-spacing: .04em; }
+.think { margin: 0; color: var(--fg-2); font-size: 15px; }
+@media (max-width: 1180px) { .flow { grid-template-columns: repeat(2, 1fr); } .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .flow { grid-template-columns: 1fr; } .flow-top { margin-bottom: 20px; } .stats { gap: 10px; } .stat { padding: 16px; } }
