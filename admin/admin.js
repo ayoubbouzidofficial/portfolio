@@ -15,14 +15,10 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let token = null;
 
 /* ---------- Sign in / out ---------- */
-const ERRORS = {
-  denied: "This GitHub account isn't allowed here.",
-  state: "Sign-in expired. Please try again.",
-  github: "GitHub didn't accept the sign-in. Please try again.",
-  setup: "Sign-in isn't set up yet (missing keys on Vercel).",
-};
+// Your key is kept only in this browser (localStorage) and is sent only to GitHub.
+const OWNER = "ayoubbouzidofficial";
 function showLogin(err) {
-  sessionStorage.removeItem(KEY);
+  localStorage.removeItem(KEY);
   token = null;
   $("#app").hidden = true;
   $("#login").hidden = false;
@@ -30,6 +26,40 @@ function showLogin(err) {
   $("#loginError").textContent = err || "";
 }
 $("#signOut").addEventListener("click", () => showLogin());
+
+$("#keyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = $("#keyInput").value.trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(key)) return showLogin("That doesn't look like a GitHub key. It starts with github_pat_");
+  $("#keyBtn").disabled = true;
+  token = key;
+  const ok = await enter();
+  $("#keyBtn").disabled = false;
+  if (ok) { localStorage.setItem(KEY, key); $("#keyInput").value = ""; }
+});
+
+// Check the key: it must belong to Ayoub and be allowed to change the site.
+async function enter() {
+  try {
+    const r = await fetch(API + "/user", { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+    if (r.status === 401) { showLogin("GitHub didn't accept this key. It may be expired or mistyped."); return false; }
+    const me = await r.json();
+    if (String(me.login).toLowerCase() !== OWNER) { showLogin("This key isn't from Ayoub's GitHub account."); return false; }
+    const repo = await fetch(`${API}/repos/${REPO}`, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+    if (!repo.ok) { showLogin("This key can't see the portfolio repository. Give it access to \"portfolio\"."); return false; }
+    const info = await repo.json();
+    if (info.permissions && !info.permissions.push) { showLogin("This key can only read. Set Contents to \"Read and write\"."); return false; }
+    $("#userName").textContent = me.login;
+    if (/^https:\/\/avatars\.githubusercontent\.com\//.test(me.avatar_url)) $("#avatar").src = me.avatar_url;
+    $("#login").hidden = true;
+    $("#app").hidden = false;
+    renderList();
+    return true;
+  } catch (e) {
+    showLogin("Couldn't reach GitHub. Check your connection.");
+    return false;
+  }
+}
 
 async function gh(path, opts = {}) {
   const r = await fetch(API + path, {
@@ -220,23 +250,5 @@ $("#post").addEventListener("submit", async (e) => {
 });
 
 /* ---------- Start ---------- */
-(async function start() {
-  // Coming back from GitHub: the key is in the address after "#".
-  const hash = new URLSearchParams(location.hash.slice(1));
-  if (hash.has("token") || hash.has("error")) history.replaceState(null, "", location.pathname);
-  if (hash.get("token")) sessionStorage.setItem(KEY, hash.get("token"));
-  if (hash.get("error")) return showLogin(ERRORS[hash.get("error")] || ERRORS.github);
-
-  token = sessionStorage.getItem(KEY);
-  if (!token) return showLogin();
-  try {
-    const me = await gh("/user");
-    $("#userName").textContent = me.login;
-    if (/^https:\/\/avatars\.githubusercontent\.com\//.test(me.avatar_url)) $("#avatar").src = me.avatar_url;
-    $("#login").hidden = true;
-    $("#app").hidden = false;
-    renderList();
-  } catch (e) {
-    if (e.message !== "signed out") showLogin("Couldn't reach GitHub. Check your connection.");
-  }
-})();
+token = localStorage.getItem(KEY);
+if (token) enter(); else showLogin();
