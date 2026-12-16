@@ -1,31 +1,27 @@
-# ab. — Ayoub Bouzid, Vibe Coder
+# Ayoub Bouzid — Video Editor
 
-My personal portfolio. Designed, vibe coded and deployed from scratch.
+Portfolio site: **https://ayoub-bouzid.vercel.app**
 
-**Live:** https://ayoub-bouzid.vercel.app
+Short-form edits, real estate and brand videos, motion graphics and color grading.
 
-## Features
-- Editorial design: oversized uppercase type (Inter Tight), rounded media cards, a floating navigation dock
-- Dark and light mode (follows your system, remembers your choice)
-- Works on phone, tablet and desktop
-- Live project search (press `/`)
-- Read the site in other languages with one click (Google Translate)
-- Animated terminal hero, scroll reveals, and full `prefers-reduced-motion` support
-- No framework, no build step: plain HTML, CSS and JavaScript
+## Editing the site
 
-## Edit it
-| What | Where |
-|---|---|
-| Projects | `projects.js` |
-| WhatsApp / email for the contact buttons | `CONFIG` at the top of `main.js` |
-| Text and sections | `index.html` |
-| Colours, fonts, layout | `styles.css` |
+Go to **https://ayoub-bouzid.vercel.app/admin/** and sign in with your GitHub token.
 
-## Run locally
-```bash
-python -m http.server 5173
-```
-Then open http://localhost:5173
+| What | Where in the admin |
+| --- | --- |
+| Add, remove, reorder or hide clips | **My clips** |
+| Pick the showreel on the Home page | Tick **Use as my showreel** on one clip |
+| Photo, big title, About texts, WhatsApp, Instagram, TikTok | **Photo & texts** |
 
-## Deploy
-Connected to Vercel: every push to `main` goes live automatically.
+Every save is published automatically in about a minute.
+
+Keep each video under 50 MB (MP4, H.264, 1080p).
+
+## Files
+
+- `index.html`, `styles.css`, `main.js`: the site
+- `content/clips.json`, `content/site.json`: what the admin edits
+- `media/`: uploaded clips and images
+- `admin/`: the admin page
+- `vercel.json`: security headers
