@@ -111,27 +111,83 @@ function card(p) {
 }
 $("#projects").innerHTML = (window.PROJECTS || []).map(card).join("");
 
-/* ===== Search ===== */
+/* ===== Search: whole site, with a results dropdown ===== */
 const search = $("#search");
-function filter() {
-  const q = search.value.trim().toLowerCase();
-  let shown = 0;
-  $$("#projects .card").forEach((c) => {
-    const hit = !q || c.dataset.search.includes(q);
-    c.hidden = !hit;
-    if (hit) { shown++; c.classList.add("in"); }
+const results = $("#searchResults");
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+const tabName = (id) => { const t = $(`.tab[data-tab="${id}"] .tab-in`); return t ? t.textContent.replace(/\d+\s*$/, "").trim() : id; };
+// Extra words people may type that do not appear on the page.
+const EXTRA = {
+  contact: "whatsapp phone call message email reach hire talk",
+  start: "form brief quote price budget cost hire order request begin",
+  process: "steps how workflow timeline domain deploy maintenance support",
+  about: "who bio story student university education languages skills cv resume",
+  services: "offer what do website app mobile script automation",
+  work: "projects portfolio examples",
+};
+let INDEX = [], picks = [], sel = -1;
+function buildIndex() {
+  INDEX = [];
+  $$(".panel").forEach((panel) => {
+    const tab = panel.id, section = tabName(tab);
+    const lede = panel.querySelector(".lede, .hero-sub");
+    INDEX.push({ title: section, where: "Page", text: norm(section + " " + (lede ? lede.textContent : "") + " " + (EXTRA[tab] || "")), tab, el: null });
+    $$("h3, .stat", panel).forEach((h) => {
+      if (h.closest(".brief-done")) return;
+      const box = h.matches(".stat") ? h : (h.closest(".card, .flow-step, .about-block, .service, .timeline li, .brief-page") || h.parentElement);
+      const title = (h.matches(".stat") ? h.querySelector("span").textContent : h.textContent).replace(/\s+/g, " ").trim();
+      const desc = h.matches(".stat") ? h.querySelector("b").textContent : ((box.querySelector("p") || {}).textContent || "");
+      INDEX.push({ title: title.slice(0, 70), where: section, desc: desc.replace(/\s+/g, " ").trim().slice(0, 90), text: norm(box.textContent + " " + section), tab, el: box });
+    });
   });
-  $("#emptyMsg").hidden = shown > 0;
 }
-search.addEventListener("input", () => {
-  filter();
-  if (search.value.trim() && location.hash !== "#work") location.hash = "#work";
-});
+function rank(q) {
+  const words = norm(q).split(" ").filter(Boolean);
+  return INDEX.map((e) => {
+    if (!words.every((w) => e.text.includes(w))) return null;
+    const t = norm(e.title);
+    let score = words.reduce((s, w) => s + (t.includes(w) ? 3 : 1) + (t.startsWith(w) ? 2 : 0), 0);
+    if (e.where === "Page") score += 1;
+    return { e, score };
+  }).filter(Boolean).sort((x, y) => y.score - x.score).slice(0, 7).map((x) => x.e);
+}
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function render() {
+  const q = search.value.trim();
+  if (!q) return closeResults();
+  if (!INDEX.length) buildIndex();
+  picks = rank(q); sel = picks.length ? 0 : -1;
+  results.innerHTML = picks.length
+    ? picks.map((p, i) => `<button type="button" role="option" class="sr-item${i === sel ? " on" : ""}" data-i="${i}"><span class="sr-where">${esc(p.where)}</span><b>${esc(p.title)}</b>${p.desc ? `<small>${esc(p.desc)}</small>` : ""}</button>`).join("")
+    : `<p class="sr-empty">Nothing found for “${esc(q)}”. Try “website”, “Python” or “WhatsApp”.</p>`;
+  results.hidden = false;
+  search.setAttribute("aria-expanded", "true");
+}
+function closeResults() { results.hidden = true; search.setAttribute("aria-expanded", "false"); sel = -1; }
+function highlight() { $$(".sr-item", results).forEach((b, i) => b.classList.toggle("on", i === sel)); }
+function goTo(p) {
+  closeResults();
+  search.value = "";
+  search.blur();
+  if (location.hash !== "#" + p.tab) location.hash = "#" + p.tab;
+  if (!p.el) return;
+  setTimeout(() => {
+    p.el.classList.add("in");
+    p.el.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    p.el.classList.remove("flash"); void p.el.offsetWidth; p.el.classList.add("flash");
+  }, 380);
+}
+search.addEventListener("input", render);
+search.addEventListener("focus", () => { if (search.value.trim()) render(); });
 search.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); location.hash = "#work"; }
-  if (e.key === "Escape") { search.value = ""; filter(); search.blur(); }
+  if (e.key === "ArrowDown" && picks.length) { e.preventDefault(); sel = (sel + 1) % picks.length; highlight(); }
+  else if (e.key === "ArrowUp" && picks.length) { e.preventDefault(); sel = (sel - 1 + picks.length) % picks.length; highlight(); }
+  else if (e.key === "Enter") { e.preventDefault(); if (picks[sel]) goTo(picks[sel]); }
+  else if (e.key === "Escape") { search.value = ""; closeResults(); search.blur(); }
 });
-$("#clearSearch").addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
+results.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus while clicking
+results.addEventListener("click", (e) => { const b = e.target.closest(".sr-item"); if (b) goTo(picks[+b.dataset.i]); });
+document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) closeResults(); });
 document.addEventListener("keydown", (e) => {
   const typing = /input|textarea/i.test(document.activeElement.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); search.focus(); }

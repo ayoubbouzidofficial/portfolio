@@ -23,7 +23,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,11 +33,14 @@
     <a class="logo" href="#overview" aria-label="Ayoub Bouzid, home">ab<span>.</span></a>
 
 
-    <label class="search" for="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search projects by stack or idea" autocomplete="off" />
-      <kbd>/</kbd>
-    </label>
+    <div class="search-wrap">
+      <label class="search" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search the site: services, projects, Python…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" />
+        <kbd>/</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="listbox" hidden></div>
+    </div>
 
     <div class="top-actions">
       <div class="translate">
@@ -114,7 +117,6 @@
       <p class="lede reveal">Things I have built, and things I am building right now.</p>
 
       <div class="grid-cards" id="projects"></div>
-      <p class="empty" id="emptyMsg" hidden>No project matches that search. <button class="link" id="clearSearch">Clear search</button></p>
     </section>
 
     <!-- ===== Services ===== -->
@@ -383,7 +385,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </a>
 
-  <script src="projects.js?v=4"></script>
-  <script src="main.js?v=4"></script>
+  <script src="projects.js?v=5"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>
