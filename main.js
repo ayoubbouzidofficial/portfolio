@@ -3,8 +3,6 @@ const CONFIG = {
   // WhatsApp number in international format, digits only (no +, no spaces).
   whatsapp: "393509413045",
   whatsappMessage: "Hi Ayoub! I saw your portfolio and I have a project idea:",
-  // Link to your Google Form (Process, step 1). Left empty, those buttons open WhatsApp.
-  formUrl: "",
   // Optional public email, shown as an extra button when filled in.
   email: "",
   github: "https://github.com/ayoubbouzidofficial"
@@ -30,7 +28,6 @@ $("#year").textContent = new Date().getFullYear();
 $("#today").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const waLink = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
 if (CONFIG.whatsapp) $("#waBtn").href = waLink;
-["#formBtn", "#formBtn2"].forEach((s) => { $(s).href = CONFIG.formUrl || waLink; });
 if (CONFIG.email) {
   const b = document.createElement("a");
   b.className = "btn btn-outline btn-lg";
@@ -245,3 +242,124 @@ async function typeIt() {
   }
 }
 typeIt();
+
+
+/* ===== Start a project: 4-step brief sent to WhatsApp ===== */
+(function brief() {
+  const form = $("#brief");
+  const pages = $$(".brief-page", form);
+  const stepsUi = $$(".brief-steps li", form);
+  const next = $("#briefNext"), back = $("#briefBack"), err = $("#briefError");
+  const STEPS = 4, SAVE = "brief-draft";
+  let page = 0, message = "", started = false;
+
+  // Chip buttons behave like radio buttons or checkboxes.
+  $$(".chips", form).forEach((group) => {
+    const multi = group.dataset.type === "checkbox";
+    $$("button", group).forEach((b) => {
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        if (!multi) $$("button", group).forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", String(multi ? b.getAttribute("aria-pressed") !== "true" : true));
+        group.classList.remove("bad");
+        save();
+      });
+    });
+  });
+
+  const chipVal = (g) => $$('button[aria-pressed="true"]', g).map((b) => b.textContent.trim());
+  function data() {
+    const d = {};
+    $$("input, textarea", form).forEach((i) => { d[i.name] = i.value.trim(); });
+    $$(".chips", form).forEach((g) => { d[g.dataset.name] = chipVal(g); });
+    return d;
+  }
+  function save() { try { localStorage.setItem(SAVE, JSON.stringify(data())); } catch (e) {} }
+  function restore() {
+    let d; try { d = JSON.parse(localStorage.getItem(SAVE) || "null"); } catch (e) {}
+    if (!d) return;
+    $$("input, textarea", form).forEach((i) => { if (d[i.name]) i.value = d[i.name]; });
+    $$(".chips", form).forEach((g) => (d[g.dataset.name] || []).forEach((v) => {
+      const b = $$("button", g).find((x) => x.textContent.trim() === v);
+      if (b) b.setAttribute("aria-pressed", "true");
+    }));
+  }
+  form.addEventListener("input", (e) => { e.target.classList.remove("bad"); save(); });
+
+  function validate(i) {
+    const p = pages[i];
+    let firstBad = null;
+    $$("[required]", p).forEach((el) => {
+      const ok = el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.value.trim().length > 0;
+      el.classList.toggle("bad", !ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+    $$('.chips[data-required="1"]', p).forEach((g) => {
+      const ok = chipVal(g).length > 0;
+      g.classList.toggle("bad", !ok);
+      if (!ok && !firstBad) firstBad = g;
+    });
+    err.hidden = !firstBad;
+    if (firstBad) {
+      err.textContent = firstBad.type === "email" && firstBad.value ? "Please check your email address." : "Please fill in the fields marked with *.";
+      firstBad.focus ? firstBad.focus() : null;
+    }
+    return !firstBad;
+  }
+
+  function go(i) {
+    page = i;
+    pages.forEach((p, k) => p.classList.toggle("active", k === i));
+    stepsUi.forEach((s, k) => s.classList.toggle("on", k <= Math.min(i, STEPS - 1)));
+    $("#briefBar").style.width = (Math.min(i + 1, STEPS) / STEPS) * 100 + "%";
+    back.hidden = i === 0 || i >= STEPS;
+    $("#briefNav").hidden = i >= STEPS;
+    $("#briefCount").textContent = `${i + 1} / ${STEPS}`;
+    next.textContent = i === STEPS - 1 ? "Send on WhatsApp" : "Next →";
+    next.classList.toggle("btn-wa", i === STEPS - 1);
+    err.hidden = true;
+    if (started) form.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  function buildMessage(d) {
+    const line = (label, v) => {
+      const val = Array.isArray(v) ? v.join(", ") : v;
+      return val ? `*${label}:* ${val}\n` : "";
+    };
+    return "🚀 *New project request*\n\n" +
+      line("Name", d.name) + line("Email", d.email) + line("Phone", d.phone) + line("Business", d.business) + "\n" +
+      line("Needs", d.type) + line("Idea", d.idea) + line("Visitors should", d.goals) + line("Current site", d.site) + line("Domain", d.domain) + "\n" +
+      line("Style", d.style) + line("References", d.refs) + line("Assets", d.assets) + line("Languages", d.langs) + "\n" +
+      line("Timing", d.when) + line("Budget", d.budget) + line("Notes", d.notes) +
+      "\n_Sent from ayoub-bouzid.vercel.app_";
+  }
+
+  next.addEventListener("click", () => {
+    if (!validate(page)) return;
+    if (page < STEPS - 1) return go(page + 1);
+    // Last step: open WhatsApp with the whole brief ready to send.
+    message = buildMessage(data());
+    const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
+    $("#briefReopen").href = url;
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+    go(STEPS);
+  });
+  back.addEventListener("click", () => go(Math.max(0, page - 1)));
+  $("#briefCopy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(message.replace(/\*/g, "")); e.target.textContent = "Copied ✓"; }
+    catch (x) { e.target.textContent = "Copy failed"; }
+  });
+  $("#briefNew").addEventListener("click", () => {
+    form.reset();
+    $$(".chips button", form).forEach((b) => b.setAttribute("aria-pressed", "false"));
+    localStorage.removeItem(SAVE);
+    $("#briefCopy").textContent = "Copy my answers";
+    go(0);
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+
+  restore();
+  go(0);
+  started = true;
+})();

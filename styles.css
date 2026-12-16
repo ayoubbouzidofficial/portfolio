@@ -411,3 +411,37 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 @media (max-width: 1180px) { .flow { grid-template-columns: repeat(2, 1fr); } .stats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .flow { grid-template-columns: 1fr; } .flow-top { margin-bottom: 20px; } .stats { gap: 10px; } .stat { padding: 16px; } }
+
+/* ---------- Start a project: multi-step brief ---------- */
+.brief { max-width: 820px; margin: clamp(30px, 4vw, 50px) auto 0; text-align: left; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3.4vw, 40px); }
+.brief-progress { height: 4px; border-radius: 4px; background: var(--bg-3); overflow: hidden; }
+.brief-progress span { display: block; height: 100%; width: 25%; background: linear-gradient(90deg, #fd8c73, #ffb36b); border-radius: 4px; transition: width .5s var(--ease); }
+.brief-steps { list-style: none; padding: 0; margin: 14px 0 26px; display: flex; justify-content: space-between; font-size: 13px; color: var(--fg-2); }
+.brief-steps li.on { color: var(--fg); font-weight: 600; }
+.brief-page { display: none; border: 0; padding: 0; margin: 0; min-width: 0; }
+.brief-page.active { display: block; animation: panelIn .45s var(--ease) both; }
+.brief-page legend { font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; padding: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.field { display: block; margin-bottom: 18px; }
+.field > span { display: block; font-size: 14px; font-weight: 500; margin-bottom: 7px; }
+.field input, .field textarea { width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; outline: 0; transition: border-color .2s, box-shadow .2s; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, #fd8c73 35%, transparent); }
+.field input.bad, .field textarea.bad, .chips.bad { box-shadow: 0 0 0 2px #e5484d; border-radius: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.chips button:hover { border-color: var(--fg); }
+.chips button:active { transform: scale(.97); }
+.chips button[aria-pressed="true"] { background: var(--inv-bg); color: var(--inv-fg); border-color: var(--inv-bg); }
+.brief-error { margin: 0 0 12px; color: #e5484d; font-size: 14px; font-weight: 500; }
+.brief-nav { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.brief-count { margin-left: auto; margin-right: auto; color: var(--fg-2); font-size: 13px; font-family: var(--mono); }
+#briefBack[hidden] + .brief-count { margin-left: 0; }
+.brief-done { text-align: center; padding: 20px 0 6px; }
+.brief-done.active { display: block; }
+.done-icon { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #0b2e17; }
+.done-icon svg { width: 30px; height: 30px; stroke-width: 2.4; }
+.brief-done h3 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.brief-done p { margin: 0 auto 20px; max-width: 460px; color: var(--fg-2); }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } .brief-steps { font-size: 12px; } .brief-nav .btn { padding: 0 16px; } }
+.brief [hidden] { display: none !important; }
