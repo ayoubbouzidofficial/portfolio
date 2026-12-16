@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ayoub Bouzid — Vibe Coder</title>
+  <meta name="description" content="Ayoub Bouzid is a vibe coder based in Imperia, Italy. Websites, mobile apps and scripts, built fast with AI and finished with care." />
+  <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Ayoub Bouzid — Vibe Coder" />
+  <meta property="og:description" content="Websites, mobile apps and scripts, built fast with AI and finished with care." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved or system theme before paint, to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar" id="top">
+    <a class="logo" href="#top" aria-label="Ayoub Bouzid, home">ab<span>.</span></a>
+
+    <nav class="topnav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <label class="search" for="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search projects by stack or idea" autocomplete="off" />
+      <kbd>/</kbd>
+    </label>
+
+    <div class="top-actions">
+      <div class="translate">
+        <button class="icon-btn" id="translateBtn" aria-haspopup="true" aria-expanded="false" aria-label="Translate this page" title="Translate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span class="btn-label">EN</span>
+        </button>
+        <ul class="translate-menu" id="translateMenu" role="menu" hidden></ul>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch dark / light mode" title="Dark / light mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-dark hide-sm" href="#contact">Hire me</a>
+      <a class="btn btn-outline hide-md" href="https://github.com/ayoubbouzidofficial" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="meta-row reveal">
+        <span>Portfolio of the Day</span>
+        <span class="chip" id="today">—</span>
+        <span>Status <b class="dot"></b> Available for work</span>
+      </div>
+
+      <h1 class="mega reveal">Ayoub Bouzid</h1>
+
+      <ul class="byline reveal">
+        <li><span class="avatar">AB</span><span class="u">Vibe Coder</span><sup>PRO</sup></li>
+        <li><span class="avatar pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span><span class="u">Imperia, Italy</span></li>
+      </ul>
+
+      <div class="showcase reveal">
+        <div class="showcase-bg" aria-hidden="true">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        </div>
+        <div class="terminal" role="img" aria-label="A terminal turning an idea into a deployed website">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/ideas — zsh</span></div>
+          <pre class="term-body"><code id="termText"></code><span class="caret"></span></pre>
+        </div>
+        <p class="showcase-tag">Prompt <span>→</span> Prototype <span>→</span> Product</p>
+      </div>
+    </section>
+
+    <!-- ===== Work ===== -->
+    <section class="section" id="work">
+      <p class="eyebrow reveal">Selected</p>
+      <h2 class="mega mega-sm reveal">Work<span class="spark" aria-hidden="true">✦</span></h2>
+      <p class="lede reveal">Things I have built, and things I am building right now.</p>
+
+      <div class="grid-cards" id="projects"></div>
+      <p class="empty" id="emptyMsg" hidden>No project matches that search. <button class="link" id="clearSearch">Clear search</button></p>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section" id="services">
+      <p class="eyebrow reveal">What I do</p>
+      <h2 class="mega mega-sm reveal">Services</h2>
+      <p class="lede reveal">From a rough idea to something people can actually use.</p>
+
+      <div class="services">
+        <article class="service reveal">
+          <span class="num">01</span>
+          <h3>Websites &amp; Web Apps</h3>
+          <p>Portfolios, landing pages, small business sites and web tools. Fast, responsive, with dark mode and clean code.</p>
+          <ul class="tags"><li>HTML/CSS/JS</li><li>React</li><li>Next.js</li><li>Vercel</li></ul>
+        </article>
+        <article class="service reveal">
+          <span class="num">02</span>
+          <h3>Mobile Apps</h3>
+          <p>Cross-platform app prototypes for iOS and Android, from first screen to something you can test on your phone.</p>
+          <ul class="tags"><li>React Native</li><li>Expo</li><li>Firebase</li></ul>
+        </article>
+        <article class="service reveal">
+          <span class="num">03</span>
+          <h3>Scripts &amp; Automation</h3>
+          <p>Scripts that do the boring work for you: data collection, reports, PDFs, file processing, small bots.</p>
+          <ul class="tags"><li>Python</li><li>Node.js</li><li>APIs</li></ul>
+        </article>
+        <article class="service reveal">
+          <span class="num">04</span>
+          <h3>AI-Powered Tools</h3>
+          <p>Chatbots, assistants and smart features built on top of modern AI models, plugged into your workflow.</p>
+          <ul class="tags"><li>LLMs</li><li>Prompting</li><li>Integrations</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Process ===== -->
+    <section class="section" id="process">
+      <p class="eyebrow reveal">How I work</p>
+      <h2 class="mega mega-sm reveal">Process</h2>
+      <p class="lede reveal">Vibe coding means moving fast with AI, then slowing down where it matters.</p>
+
+      <ol class="steps">
+        <li class="step reveal"><span>01</span><h3>Prompt</h3><p>We talk about your idea. I turn it into a clear plan and the right prompts.</p></li>
+        <li class="step reveal"><span>02</span><h3>Prototype</h3><p>A working first version in days, not weeks. You click it, test it, give feedback.</p></li>
+        <li class="step reveal"><span>03</span><h3>Polish</h3><p>I review the code, fix the edge cases, test on phone and desktop, tune the details.</p></li>
+        <li class="step reveal"><span>04</span><h3>Ship</h3><p>Deployed online with a real link, and the code in your GitHub. Yours to keep.</p></li>
+      </ol>
+
+      <div class="marquee" aria-label="Tools I use">
+        <div class="marquee-track">
+          <span>Claude</span><span>Cursor</span><span>VS Code</span><span>GitHub</span><span>Vercel</span><span>React</span><span>Next.js</span><span>React Native</span><span>Expo</span><span>Python</span><span>Node.js</span><span>Tailwind</span><span>Firebase</span><span>Figma</span>
+          <span aria-hidden="true">Claude</span><span aria-hidden="true">Cursor</span><span aria-hidden="true">VS Code</span><span aria-hidden="true">GitHub</span><span aria-hidden="true">Vercel</span><span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">React Native</span><span aria-hidden="true">Expo</span><span aria-hidden="true">Python</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <p class="eyebrow reveal">Who I am</p>
+      <h2 class="mega mega-sm reveal">About</h2>
+
+      <div class="about">
+        <div class="about-card reveal">
+          <span class="about-initials">AB</span>
+          <dl>
+            <div><dt>Based in</dt><dd>Porto Maurizio, Imperia</dd></div>
+            <div><dt>Studying at</dt><dd>University of Genoa</dd></div>
+            <div><dt>Builds</dt><dd>Web · Mobile · Scripts</dd></div>
+            <div><dt>Works</dt><dd>Remote &amp; on-site</dd></div>
+          </dl>
+        </div>
+        <div class="about-text reveal">
+          <p class="big">I'm Ayoub, a student on the Italian Riviera who builds things with code and AI.</p>
+          <p>I call myself a vibe coder: I use AI as a fast, tireless teammate, and I stay the one who decides. I describe what I want, test it, break it and fix it until it works properly on every screen.</p>
+          <p>That makes me quick on prototypes and honest about the details. You get something real to click within days, and the code is yours at the end.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <p class="eyebrow reveal">Got an idea?</p>
+      <h2 class="mega reveal">Let's build it</h2>
+      <p class="lede reveal">Tell me what you have in mind. I usually reply within a day.</p>
+      <div class="contact-actions reveal">
+        <a class="btn btn-dark btn-lg" id="emailBtn" href="https://github.com/ayoubbouzidofficial" target="_blank" rel="noopener">Start a project</a>
+        <a class="btn btn-outline btn-lg" href="https://github.com/ayoubbouzidofficial" target="_blank" rel="noopener">See my GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Ayoub Bouzid</span>
+    <span>Vibe coded in Imperia, Italy</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <!-- ===== Floating dock (like the reference) ===== -->
+  <nav class="dock" aria-label="Quick navigation">
+    <a class="dock-logo" href="#top" aria-label="Home">ab<span>.</span></a>
+    <div class="dock-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="dock-cta" href="#contact">Let's talk</a>
+  </nav>
+
+  <a class="to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
