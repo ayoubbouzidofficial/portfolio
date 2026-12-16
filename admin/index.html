@@ -4,9 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <title>Admin · Ayoub Bouzid</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script src="https://unpkg.com/@sveltia/cms@5.9.0/dist/sveltia-cms.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=1" />
 </head>
-<body></body>
+<body>
+  <!-- ===== Screen 1: sign in ===== -->
+  <main class="login" id="login" hidden>
+    <div class="card login-card">
+      <p class="eyebrow">Private</p>
+      <h1>Admin</h1>
+      <p class="muted">Only Ayoub's GitHub account can get in.</p>
+      <a class="gh-btn" href="/api/auth">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+        Sign in with GitHub
+      </a>
+      <p class="error" id="loginError" hidden></p>
+    </div>
+  </main>
+
+  <!-- ===== Screen 2: post and manage videos ===== -->
+  <main class="app" id="app" hidden>
+    <header class="top">
+      <div class="who"><img id="avatar" alt="" width="36" height="36" /><span id="userName"></span></div>
+      <div class="top-links">
+        <a href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button type="button" id="signOut">Sign out</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h1>Post a video</h1>
+      <form id="post" novalidate>
+        <div class="step">
+          <span class="label">1. Category</span>
+          <div class="cats" id="cats">
+            <button type="button" data-cat="Short-form">Short-form</button>
+            <button type="button" data-cat="Real estate">Real estate</button>
+            <button type="button" data-cat="Brand &amp; ads">Brand &amp; ads</button>
+            <button type="button" data-cat="Motion graphics">Motion graphics</button>
+          </div>
+        </div>
+
+        <label class="step">
+          <span class="label">2. Title</span>
+          <input id="title" maxlength="80" placeholder="e.g. Night drive edit" autocomplete="off" />
+        </label>
+
+        <div class="step">
+          <span class="label">3. Video</span>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" />
+            <span class="drop-in" id="dropText"><b>Choose a video</b><small>MP4, under 50 MB is best</small></span>
+            <video id="preview" muted playsinline hidden></video>
+          </label>
+        </div>
+
+        <p class="error" id="postError" hidden></p>
+        <div class="progress" id="progress" hidden><span id="bar"></span></div>
+        <p class="ok" id="postOk" hidden></p>
+        <button class="post-btn" type="submit" id="postBtn">Post</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>My videos</h2>
+      <p class="muted small">Changes show on the site about 1 minute after you post or delete.</p>
+      <div class="list" id="list"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+
+  <script src="admin.js?v=1"></script>
+</body>
 </html>

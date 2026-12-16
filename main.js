@@ -105,7 +105,7 @@ if (hire && !reduceMotion && canHover) {
 const track = $("#toolsTrack");
 if (track) {
   track.innerHTML = track.innerHTML.repeat(4);
-  $$(".tool", track).forEach((t, k) => { if (k >= 4) t.setAttribute("aria-hidden", "true"); });
+  $$(".tool", track).forEach((t, k) => { if (k >= 6) t.setAttribute("aria-hidden", "true"); });
 }
 
 // Make saving the videos a little harder (no right-click menu on them).
