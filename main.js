@@ -226,19 +226,42 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
   const STEPS = 4, SAVE = "brief-video";
   let page = 0, message = "", started = false;
 
-  // Chip buttons behave like radio buttons or checkboxes.
+  // Chip buttons behave like radio buttons or checkboxes. Every question gets
+  // an "Other" choice that opens a small box to write the answer.
   $$(".chips", form).forEach((group) => {
     const multi = group.dataset.type === "checkbox";
+    let other = $$("button", group).find((b) => b.textContent.trim() === "Other");
+    if (!other) {
+      other = document.createElement("button");
+      other.type = "button";
+      other.textContent = "Other";
+      group.appendChild(other);
+    }
+    other.classList.add("chip-other");
+    const box = document.createElement("input");
+    box.className = "other-input";
+    box.name = group.dataset.name + "_other";
+    box.maxLength = 200;
+    box.placeholder = "Tell me more…";
+    box.hidden = true;
+    group.after(box);
+    group._sync = () => {
+      const on = other.getAttribute("aria-pressed") === "true";
+      if (on && box.hidden && started) setTimeout(() => box.focus(), 0);
+      box.hidden = !on;
+    };
     $$("button", group).forEach((b) => {
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => {
         if (!multi) $$("button", group).forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", String(multi ? b.getAttribute("aria-pressed") !== "true" : true));
         group.classList.remove("bad");
+        group._sync();
         save();
       });
     });
   });
+  const syncOthers = () => $$(".chips", form).forEach((g) => g._sync());
 
   const chipVal = (g) => $$('button[aria-pressed="true"]', g).map((b) => b.textContent.trim());
   function data() {
@@ -275,6 +298,11 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
       g.classList.toggle("bad", !ok);
       if (!ok && !firstBad) firstBad = g;
     });
+    $$(".other-input", p).forEach((el) => {
+      const ok = el.hidden || el.value.trim().length > 0;
+      el.classList.toggle("bad", !ok);
+      if (!ok) { if (!firstBad) firstBad = el; msg = "Please write your answer next to \"Other\"."; }
+    });
     err.hidden = !firstBad;
     if (firstBad) { err.textContent = msg; if (firstBad.focus) firstBad.focus(); }
     return !firstBad;
@@ -295,16 +323,17 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
   }
 
   function buildMessage(d) {
-    const line = (label, v) => {
+    const line = (label, v, key) => {
+      if (Array.isArray(v) && key && d[key + "_other"]) v = v.map((x) => (x === "Other" ? "Other: " + d[key + "_other"] : x));
       const val = Array.isArray(v) ? v.join(", ") : v;
       return val ? `*${label}:* ${val}\n` : "";
     };
     return "🎬 *New video request*\n\n" +
       line("Name", d.name) + line("WhatsApp", d.phone) + line("Email", d.email) + line("Brand", d.brand) + "\n" +
-      line("Editing", d.type) + line("Videos", d.count) + line("Format", d.format) + line("Length", d.length) +
-      line("Footage", d.footage) + line("Footage link", d.link) + line("The video I want", d.idea) + "\n" +
-      line("Vibe", d.vibe) + line("Add", d.extras) + line("Captions", d.langs) + line("References", d.refs) + "\n" +
-      line("Deadline", d.when) + line("Notes", d.notes) +
+      line("Editing", d.type, "type") + line("Videos", d.count, "count") + line("Format", d.format, "format") + line("Length", d.length, "length") +
+      line("Footage", d.footage, "footage") + line("Footage link", d.link) + line("The video I want", d.idea) + "\n" +
+      line("Vibe", d.vibe, "vibe") + line("Add", d.extras, "extras") + line("Captions", d.langs, "langs") + line("References", d.refs) + "\n" +
+      line("Deadline", d.when, "when") + line("Notes", d.notes) +
       "\nCould you send me a price? 🙏";
   }
 
@@ -328,12 +357,14 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
     form.reset();
     $$(".chips button", form).forEach((b) => b.setAttribute("aria-pressed", "false"));
     localStorage.removeItem(SAVE);
+    syncOthers();
     $("#briefCopy").textContent = "Copy my answers";
     go(0);
   });
   form.addEventListener("submit", (e) => e.preventDefault());
 
   restore();
+  syncOthers();
   go(0);
   started = true;
 })();
