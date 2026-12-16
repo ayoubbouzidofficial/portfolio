@@ -30,14 +30,8 @@
 
   <!-- ===== Top bar ===== -->
   <header class="topbar" id="top">
-    <a class="logo" href="#top" aria-label="Ayoub Bouzid, home">ab<span>.</span></a>
+    <a class="logo" href="#overview" aria-label="Ayoub Bouzid, home">ab<span>.</span></a>
 
-    <nav class="topnav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-    </nav>
 
     <label class="search" for="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -62,9 +56,21 @@
     </div>
   </header>
 
+  <!-- ===== Tabs (one page per tab) ===== -->
+  <nav class="tabs" aria-label="Sections">
+    <div class="tabs-inner">
+      <a class="tab" href="#overview" data-tab="overview"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Overview</span></a>
+      <a class="tab" href="#work" data-tab="work"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Work <span class="count" id="workCount"></span></span></a>
+      <a class="tab" href="#services" data-tab="services"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Services</span></a>
+      <a class="tab" href="#process" data-tab="process"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>Process</span></a>
+      <a class="tab" href="#about" data-tab="about"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>About</span></a>
+      <a class="tab" href="#contact" data-tab="contact"><span class="tab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Contact</span></a>
+    </div>
+  </nav>
+
   <main id="main">
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero panel" id="overview" data-title="Vibe Coder">
       <div class="meta-row reveal">
         <span>Portfolio of the Day</span>
         <span class="chip" id="today">—</span>
@@ -74,7 +80,7 @@
       <h1 class="mega reveal">Ayoub Bouzid</h1>
 
       <ul class="byline reveal">
-        <li><img class="avatar avatar-img" src="img/ayoub-sm.jpg" alt="Ayoub Bouzid" width="34" height="34" /><span class="u">Vibe Coder</span><sup>PRO</sup></li>
+        <li><img class="avatar avatar-img" src="img/ayoub-sm.jpg?v=2" alt="Ayoub Bouzid" width="34" height="34" /><span class="u">Vibe Coder</span><sup>PRO</sup></li>
         <li><span class="avatar pin">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
         </span><span class="u">Imperia, Italy</span></li>
@@ -84,16 +90,24 @@
         <div class="showcase-bg" aria-hidden="true">
           <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
         </div>
+        <div class="waves" aria-hidden="true"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div>
+        <div class="term-float" id="termFloat">
         <div class="terminal" role="img" aria-label="A terminal turning an idea into a deployed website">
           <div class="term-bar"><i></i><i></i><i></i><span>~/ideas — zsh</span></div>
           <pre class="term-body"><code id="termText"></code><span class="caret"></span></pre>
         </div>
+        </div>
         <p class="showcase-tag">Prompt <span>→</span> Prototype <span>→</span> Product</p>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn-dark btn-lg" href="#work">See my work</a>
+        <a class="btn btn-outline btn-lg" href="#contact">Let's talk</a>
       </div>
     </section>
 
     <!-- ===== Work ===== -->
-    <section class="section" id="work">
+    <section class="section panel" id="work" data-title="Work">
       <p class="eyebrow reveal">Selected</p>
       <h2 class="mega mega-sm reveal">Work<span class="spark" aria-hidden="true">✦</span></h2>
       <p class="lede reveal">Things I have built, and things I am building right now.</p>
@@ -103,7 +117,7 @@
     </section>
 
     <!-- ===== Services ===== -->
-    <section class="section" id="services">
+    <section class="section panel" id="services" data-title="Services">
       <p class="eyebrow reveal">What I do</p>
       <h2 class="mega mega-sm reveal">Services</h2>
       <p class="lede reveal">From a rough idea to something people can actually use.</p>
@@ -137,7 +151,7 @@
     </section>
 
     <!-- ===== Process ===== -->
-    <section class="section" id="process">
+    <section class="section panel" id="process" data-title="Process">
       <p class="eyebrow reveal">How I work</p>
       <h2 class="mega mega-sm reveal">Process</h2>
       <p class="lede reveal">Vibe coding means moving fast with AI, then slowing down where it matters.</p>
@@ -158,13 +172,13 @@
     </section>
 
     <!-- ===== About ===== -->
-    <section class="section" id="about">
+    <section class="section panel" id="about" data-title="About">
       <p class="eyebrow reveal">Who I am</p>
       <h2 class="mega mega-sm reveal">About</h2>
 
       <div class="about">
         <div class="about-card reveal">
-          <img class="about-photo" src="img/ayoub.jpg" alt="Portrait of Ayoub Bouzid, smiling" loading="lazy" width="900" height="858" />
+          <img class="about-photo" src="img/ayoub.jpg?v=2" alt="Portrait of Ayoub Bouzid" loading="lazy" width="782" height="900" />
           <span class="about-name">Ayoub<br />Bouzid</span>
           <dl>
             <div><dt>Based in</dt><dd>Porto Maurizio, Imperia</dd></div>
@@ -182,7 +196,7 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="section contact" id="contact">
+    <section class="section contact panel" id="contact" data-title="Contact">
       <p class="eyebrow reveal">Got an idea?</p>
       <h2 class="mega reveal">Let's build it</h2>
       <p class="lede reveal">Tell me what you have in mind. I usually reply within a day.</p>
@@ -203,17 +217,6 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <!-- ===== Floating dock (like the reference) ===== -->
-  <nav class="dock" aria-label="Quick navigation">
-    <a class="dock-logo" href="#top" aria-label="Home">ab<span>.</span></a>
-    <div class="dock-links">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-    </div>
-    <a class="dock-cta" href="#contact">Let's talk</a>
-  </nav>
 
   <a class="to-top" href="#top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>

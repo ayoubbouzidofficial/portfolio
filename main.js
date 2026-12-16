@@ -124,9 +124,12 @@ function filter() {
   });
   $("#emptyMsg").hidden = shown > 0;
 }
-search.addEventListener("input", filter);
+search.addEventListener("input", () => {
+  filter();
+  if (search.value.trim() && location.hash !== "#work") location.hash = "#work";
+});
 search.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); $("#work").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
+  if (e.key === "Enter") { e.preventDefault(); location.hash = "#work"; }
   if (e.key === "Escape") { search.value = ""; filter(); search.blur(); }
 });
 $("#clearSearch").addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
@@ -142,18 +145,59 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 $$(".reveal").forEach((el) => io.observe(el));
 
-/* ===== Dock: highlight current section + back-to-top ===== */
-const links = $$(".dock-links a");
-const sections = links.map((a) => $(a.getAttribute("href")));
-const toTop = $(".to-top");
-function onScroll() {
-  toTop.classList.toggle("show", scrollY > innerHeight * 0.8);
-  let current = null;
-  sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.45) current = i; });
-  links.forEach((a, i) => a.classList.toggle("active", i === current));
+/* ===== Tabs: one page per tab, like GitHub ===== */
+const panels = $$(".panel");
+const tabs = $$(".tab");
+const order = panels.map((p) => p.id);
+let currentTab = null;
+function showTab(id, instant) {
+  if (!order.includes(id)) id = "overview";
+  if (id === currentTab) return;
+  const prev = order.indexOf(currentTab);
+  const next = order.indexOf(id);
+  panels.forEach((p) => {
+    const on = p.id === id;
+    p.classList.toggle("active", on);
+    p.classList.toggle("from-left", on && prev > next);
+  });
+  tabs.forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle("active", on);
+    if (on) { t.setAttribute("aria-current", "page"); t.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+    else t.removeAttribute("aria-current");
+  });
+  const title = $("#" + id).dataset.title;
+  document.title = id === "overview" ? "Ayoub Bouzid — Vibe Coder" : `${title} · Ayoub Bouzid`;
+  currentTab = id;
+  if (!instant) scrollTo({ top: 0, behavior: "auto" });
 }
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+function onHash() {
+  const id = location.hash.slice(1);
+  if (!id || id === "top") { if (!currentTab) showTab("overview", true); scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }
+  if (order.includes(id)) showTab(id);
+}
+addEventListener("hashchange", onHash);
+showTab(order.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview", true);
+$("#workCount").textContent = (window.PROJECTS || []).length;
+
+/* ===== Back-to-top button ===== */
+const toTop = $(".to-top");
+toTop.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > innerHeight * 0.8), { passive: true });
+
+/* ===== Terminal tilts gently toward the mouse ===== */
+const termEl = $(".terminal");
+const showcase = $(".showcase");
+if (!reduceMotion && matchMedia("(hover: hover)").matches) {
+  showcase.addEventListener("mousemove", (e) => {
+    const r = showcase.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    termEl.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+    termEl.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+  });
+  showcase.addEventListener("mouseleave", () => { termEl.style.setProperty("--ry", "0deg"); termEl.style.setProperty("--rx", "0deg"); });
+}
 
 /* ===== Typing terminal in the hero ===== */
 const SCRIPT = [
@@ -177,14 +221,23 @@ async function typeIt() {
     term.innerHTML = "";
     for (const [cls, text] of SCRIPT) {
       const span = document.createElement("span");
-      span.className = cls;
       term.appendChild(span);
-      const fast = cls === "dim" || cls === "ok" || cls === "hl";
-      for (const ch of text) {
-        span.textContent += ch;
-        await sleep(fast ? 8 : 28 + Math.random() * 40);
+      const output = cls === "dim" || cls === "ok" || cls === "hl";
+      const body = text.replace(/\n$/, "");
+      if (output) {
+        // Program output glides in as a whole, with a soft blur-to-sharp wave.
+        span.className = cls + " line-in";
+        span.textContent = body;
+        await sleep(120);
+      } else {
+        // What "I" type appears key by key, with a human rhythm.
+        span.className = cls;
+        for (const ch of body) {
+          span.textContent += ch;
+          await sleep(26 + Math.random() * 46 + (ch === " " ? 30 : 0));
+        }
       }
-      if (text.endsWith("\n")) await sleep(fast ? 220 : 380);
+      if (text.endsWith("\n")) { term.appendChild(document.createTextNode("\n")); await sleep(output ? 260 : 420); }
     }
     await sleep(4200);
   }
