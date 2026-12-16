@@ -17,7 +17,7 @@ My personal portfolio. Designed, vibe coded and deployed from scratch.
 | What | Where |
 |---|---|
 | Projects | `projects.js` |
-| Email for the contact button | `CONFIG.email` at the top of `main.js` |
+| WhatsApp / email for the contact buttons | `CONFIG` at the top of `main.js` |
 | Text and sections | `index.html` |
 | Colours, fonts, layout | `styles.css` |
 

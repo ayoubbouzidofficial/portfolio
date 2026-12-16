@@ -284,6 +284,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 /* ---------- Contact & footer ---------- */
 .contact { padding-bottom: clamp(60px, 9vw, 120px); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+.btn-wa { gap: 10px; }
+.btn-wa svg { width: 20px; height: 20px; }
+.btn-wa:hover { background: #25d366; border-color: #25d366; color: #0b2e17; }
+.contact-note { margin: 16px 0 0; color: var(--fg-2); font-size: 14px; }
 .footer { max-width: var(--max); margin: 0 auto; padding: 26px var(--pad) 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--fg-2); font-size: 14px; }
 
 /* ---------- Floating dock ---------- */

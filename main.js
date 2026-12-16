@@ -1,7 +1,9 @@
 /* ===== Settings you can change ===== */
 const CONFIG = {
-  // Put your public email here to make "Start a project" open an email.
-  // Left empty, the button opens your GitHub profile instead.
+  // WhatsApp number in international format, digits only (no +, no spaces).
+  whatsapp: "393509413045",
+  whatsappMessage: "Hi Ayoub! I saw your portfolio and I have a project idea:",
+  // Optional public email, shown as an extra button when filled in.
   email: "",
   github: "https://github.com/ayoubbouzidofficial"
 };
@@ -24,10 +26,15 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 /* ===== Small details ===== */
 $("#year").textContent = new Date().getFullYear();
 $("#today").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+if (CONFIG.whatsapp) {
+  $("#waBtn").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
+}
 if (CONFIG.email) {
-  const b = $("#emailBtn");
+  const b = document.createElement("a");
+  b.className = "btn btn-outline btn-lg";
   b.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("New project idea");
-  b.removeAttribute("target");
+  b.textContent = "Send an email";
+  $(".contact-actions").appendChild(b);
 }
 
 /* ===== Translate menu (uses Google Translate's page proxy) ===== */
