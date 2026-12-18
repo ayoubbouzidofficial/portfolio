@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=2" />
+  <link rel="stylesheet" href="admin.css?v=3" />
 </head>
 <body>
   <!-- ===== Screen 1: sign in ===== -->
@@ -31,7 +31,7 @@
     </div>
   </main>
 
-  <!-- ===== Screen 2: post and manage videos ===== -->
+  <!-- ===== Screen 2: intro video, post and manage videos ===== -->
   <main class="app" id="app" hidden>
     <header class="top">
       <div class="who"><img id="avatar" alt="" width="36" height="36" /><span id="userName"></span></div>
@@ -40,6 +40,19 @@
         <button type="button" id="signOut">Sign out</button>
       </div>
     </header>
+
+    <section class="card">
+      <h1>Intro video</h1>
+      <p class="muted small">The big 16:9 video at the top of your home page.</p>
+      <div class="intro-now" id="introNow"><p class="muted">Loading…</p></div>
+      <form id="introForm" novalidate>
+        <div class="source" id="introSource"></div>
+        <p class="error" id="introError" hidden></p>
+        <div class="progress" id="introProgress" hidden><span></span></div>
+        <p class="ok" id="introOk" hidden></p>
+        <button class="post-btn" type="submit" id="introBtn">Save intro video</button>
+      </form>
+    </section>
 
     <section class="card">
       <h1>Post a video</h1>
@@ -56,20 +69,16 @@
 
         <label class="step">
           <span class="label">2. Title</span>
-          <input id="title" maxlength="80" placeholder="e.g. Night drive edit" autocomplete="off" />
+          <input class="text" id="title" maxlength="80" placeholder="e.g. Night drive edit" autocomplete="off" />
         </label>
 
         <div class="step">
           <span class="label">3. Video</span>
-          <label class="drop" id="drop">
-            <input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" />
-            <span class="drop-in" id="dropText"><b>Choose a video</b><small>MP4, under 50 MB is best</small></span>
-            <video id="preview" muted playsinline hidden></video>
-          </label>
+          <div class="source" id="postSource"></div>
         </div>
 
         <p class="error" id="postError" hidden></p>
-        <div class="progress" id="progress" hidden><span id="bar"></span></div>
+        <div class="progress" id="postProgress" hidden><span></span></div>
         <p class="ok" id="postOk" hidden></p>
         <button class="post-btn" type="submit" id="postBtn">Post</button>
       </form>
@@ -82,6 +91,6 @@
     </section>
   </main>
 
-  <script src="admin.js?v=2"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>

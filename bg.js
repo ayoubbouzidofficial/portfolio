@@ -78,18 +78,31 @@
     ctx.globalAlpha = 1;
   }
 
-  let raf = 0, t0 = performance.now(), running = false;
+  let raf = 0, t0 = performance.now(), running = false, visible = true;
   function frame(now) {
     draw((now - t0) / 1000);
     raf = requestAnimationFrame(frame);
   }
-  function start() { if (!running && !still) { running = true; raf = requestAnimationFrame(frame); } }
+  function start() { if (!running && !still && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
   function stop() { running = false; cancelAnimationFrame(raf); }
+
+  // The rays live on the first screen only: they fade out as you scroll down,
+  // leaving a plain black page, and stop drawing once they're gone.
+  const shade = document.querySelector(".bg-shade");
+  function onScroll() {
+    const o = Math.max(0, 1 - scrollY / (innerHeight * 0.7));
+    canvas.style.opacity = o.toFixed(3);
+    if (shade) shade.style.opacity = o.toFixed(3);
+    const now = o > 0.01;
+    if (now !== visible) { visible = now; visible ? start() : stop(); }
+  }
+  addEventListener("scroll", onScroll, { passive: true });
 
   resize();
   draw(8);
+  onScroll();
   start();
   let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); draw((performance.now() - t0) / 1000); }, 120); });
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); draw((performance.now() - t0) / 1000); onScroll(); }, 120); });
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 })();

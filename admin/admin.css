@@ -44,8 +44,8 @@ h2 { margin: 0 0 4px; font-size: 24px; font-weight: 600; letter-spacing: -.02em;
 .cats button { height: 52px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .35); font-weight: 500; transition: background .2s, border-color .2s, color .2s; }
 .cats button:hover { border-color: #f4f4f6; }
 .cats button[aria-pressed="true"] { background: #f4f4f6; color: #0a0a0c; border-color: #f4f4f6; }
-input#title { width: 100%; height: 50px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .35); color: #f4f4f6; font: inherit; padding: 0 14px; outline: 0; }
-input#title:focus { border-color: #f4f4f6; }
+input.text { width: 100%; height: 50px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .35); color: #f4f4f6; font: inherit; padding: 0 14px; outline: 0; }
+input.text:focus { border-color: #f4f4f6; }
 .drop { position: relative; display: grid; place-items: center; min-height: 150px; border-radius: 14px; border: 1.5px dashed rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .3); cursor: pointer; overflow: hidden; transition: border-color .2s; }
 .drop:hover, .drop.over { border-color: #ff4fb8; }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -69,3 +69,15 @@ input#title:focus { border-color: #f4f4f6; }
 .del:hover { background: #ff6b6f; color: #0a0a0c; }
 .del:disabled { opacity: .5; cursor: wait; }
 @media (max-width: 420px) { .card { padding: 20px; } h1 { font-size: 28px; } }
+
+/* Upload / YouTube tabs */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 14px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .1); }
+.tabs button { height: 40px; border: 0; border-radius: 10px; background: none; color: #a6a6b0; font-weight: 500; transition: background .2s, color .2s; }
+.tabs button.on { background: #f4f4f6; color: #0a0a0c; }
+.yt .text { margin-bottom: 8px; }
+.hint-sm { margin: 0 0 10px; color: #a6a6b0; font-size: 13px; }
+.hint-sm b { color: #f4f4f6; }
+.yt-thumb { width: 100%; max-width: 320px; border-radius: 10px; }
+.intro-now { margin-bottom: 18px; }
+.item img { width: 56px; height: 72px; object-fit: cover; border-radius: 8px; background: #111; }
+#introForm .source { margin-bottom: 18px; }

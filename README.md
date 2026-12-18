@@ -12,9 +12,9 @@ The key stays in that browser. Only keys from `ayoubbouzidofficial` are accepted
 
 1. Pick a category
 2. Write a title
-3. Choose the video, then press **Post**
+3. Upload the video file or paste a YouTube link (Unlisted), then press **Post**
 
-Delete a video from **My videos** under the form. Changes go live in about a minute.
+The **Intro video** section sets the big 16:9 video at the top of the home page. Delete a video from **My videos**. Changes go live in about a minute.
 Keep each video under 50 MB (MP4, H.264, 1080p). GitHub refuses files over 100 MB.
 
 ## Files

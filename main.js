@@ -82,13 +82,6 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 $$(".reveal").forEach((el) => io.observe(el));
 
-/* ===== Back-to-top button ===== */
-const toTop = $(".to-top");
-if (toTop) {
-  toTop.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
-  addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > innerHeight * 0.8), { passive: true });
-}
-
 /* ===== Hire me button: follows the mouse a little (magnetic) ===== */
 const hire = $("#hireBtn");
 if (hire && !reduceMotion && canHover) {
@@ -111,20 +104,61 @@ if (track) {
 // Make saving the videos a little harder (no right-click menu on them).
 document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .clip")) e.preventDefault(); });
 
+/* ===== YouTube helpers (a clip or the intro can be a YouTube link) ===== */
+// Accepts youtu.be/ID, youtube.com/watch?v=ID, /shorts/ID, /embed/ID, /live/ID or a bare ID.
+function ytId(v) {
+  v = String(v || "").trim();
+  if (/^[\w-]{11}$/.test(v)) return v;
+  const m = v.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? m[1] : "";
+}
+const ytThumb = (id, big) => `https://i.ytimg.com/vi/${id}/${big ? "maxresdefault" : "hqdefault"}.jpg`;
+function ytFrame(id) {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  f.title = "YouTube video";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  return f;
+}
+const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>`;
+
+/* ===== Intro video at the top of the home page ===== */
+function showIntro(intro) {
+  const box = $("#intro");
+  if (!box || !intro) return;
+  const id = ytId(intro.youtube), file = safeUrl(intro.video);
+  if (id) {
+    box.innerHTML = `<button type="button" class="intro-yt" aria-label="Play my intro video">
+      <img alt="" src="${ytThumb(id, true)}" /><span class="intro-play">${PLAY}</span></button>`;
+    const img = $("img", box);
+    // Not every video has a big thumbnail; fall back to the normal one.
+    img.addEventListener("load", () => { if (img.naturalWidth < 200) img.src = ytThumb(id); });
+    img.addEventListener("error", () => { img.src = ytThumb(id); }, { once: true });
+    $("button", box).addEventListener("click", () => { box.innerHTML = ""; box.appendChild(ytFrame(id)); });
+  } else if (file) {
+    box.innerHTML = `<video controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture src="${esc(file)}#t=0.1"></video>`;
+  }
+}
+
 /* ===== My Work: videos from content/clips.json ===== */
 (function work() {
   const grid = $("#clips");
   if (!grid) return;
-  const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>`;
   let CLIPS = [], filter = "All", previewIO;
 
   function card(c, i) {
     const ratio = /16:9/.test(c.format) ? "wide" : /1:1/.test(c.format) ? "square" : "tall";
+    const id = ytId(c.youtube);
     const poster = safeUrl(c.poster);
+    const media = id
+      ? `<img alt="" loading="lazy" src="${ytThumb(id)}" />`
+      : `<video muted loop playsinline preload="metadata" ${poster ? `poster="${esc(poster)}"` : ""} src="${esc(safeUrl(c.video))}#t=0.1"></video>`;
     return `
     <button type="button" class="clip clip-${ratio} reveal" data-i="${i}" aria-label="Play ${esc(c.title)}">
       <span class="clip-media">
-        <video muted loop playsinline preload="metadata" ${poster ? `poster="${esc(poster)}"` : ""} src="${esc(safeUrl(c.video))}#t=0.1"></video>
+        ${media}
         <span class="clip-shade"></span>
         <span class="clip-cat">${esc(c.category || "Edit")}</span>
         <span class="clip-play">${PLAY}</span>
@@ -136,10 +170,7 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
     return ["Short-form", "Real estate", "Motion graphics"].map((t, k) => `
       <div class="clip clip-tall clip-soon reveal" style="--h:${k * 70}">
         <span class="clip-media"><span class="soon-in"><b>${t}</b><span>New edit coming soon</span></span></span>
-      </div>`).join("") + `
-      <a class="clip clip-tall clip-cta reveal" href="order.html">
-        <span class="clip-media"><span class="soon-in"><b>Your<br>video<br>next</b><span>Start with us →</span></span></span>
-      </a>`;
+      </div>`).join("");
   }
   function renderFilters() {
     const cats = ["All", ...new Set(CLIPS.map((c) => c.category).filter(Boolean))];
@@ -179,24 +210,33 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
     render();
   });
 
-  // Player
-  const player = $("#player"), pv = $("#playerVideo");
+  // Player: plays a file, or a YouTube video inside the site
+  const player = $("#player"), pv = $("#playerVideo"), yt = $("#playerYT");
   let lastFocus = null;
   function open(c) {
     lastFocus = document.activeElement;
-    pv.src = safeUrl(c.video);
-    pv.poster = safeUrl(c.poster) || "";
+    const id = ytId(c.youtube);
     $("#playerTitle").textContent = c.title || "";
     player.classList.toggle("wide", /16:9/.test(c.format || ""));
+    pv.hidden = !!id;
+    yt.hidden = !id;
+    if (id) {
+      yt.innerHTML = "";
+      yt.appendChild(ytFrame(id));
+    } else {
+      pv.src = safeUrl(c.video);
+      pv.poster = safeUrl(c.poster) || "";
+    }
     player.hidden = false;
     document.body.style.overflow = "hidden";
-    pv.play().catch(() => {});
+    if (!id) pv.play().catch(() => {});
     $("#playerClose").focus();
   }
   function close() {
     pv.pause();
     pv.removeAttribute("src");
     pv.load();
+    yt.innerHTML = "";
     player.hidden = true;
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
@@ -210,7 +250,8 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !player.hidden) close(); });
 
   loadJSON("/content/clips.json").then((d) => {
-    CLIPS = ((d && d.clips) || []).filter((c) => c && !c.hidden && safeUrl(c.video));
+    showIntro(d && d.intro);
+    CLIPS = ((d && d.clips) || []).filter((c) => c && !c.hidden && (ytId(c.youtube) || safeUrl(c.video)));
     renderFilters();
     render();
   });
