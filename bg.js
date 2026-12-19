@@ -86,13 +86,18 @@
   function start() { if (!running && !still && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
-  // The rays live on the first screen only: they fade out as you scroll down,
-  // leaving a plain black page, and stop drawing once they're gone.
+  // The rays live on the first screen only. As you scroll down they slide up
+  // more slowly than the page (parallax) and fade out, leaving plain black.
+  // They stop drawing once they're gone.
   const shade = document.querySelector(".bg-shade");
+  const PARALLAX = 0.45; // 0.45 = the rays move at 45% of the scroll speed
   function onScroll() {
-    const o = Math.max(0, 1 - scrollY / (innerHeight * 0.7));
+    const y = Math.max(0, scrollY);
+    const o = Math.max(0, 1 - y / (innerHeight * 1.1));
+    const shift = `translate3d(0, ${(-y * PARALLAX).toFixed(1)}px, 0)`;
     canvas.style.opacity = o.toFixed(3);
-    if (shade) shade.style.opacity = o.toFixed(3);
+    canvas.style.transform = shift;
+    if (shade) { shade.style.opacity = o.toFixed(3); shade.style.transform = shift; }
     const now = o > 0.01;
     if (now !== visible) { visible = now; visible ? start() : stop(); }
   }
