@@ -94,11 +94,85 @@ if (hire && !reduceMotion && canHover) {
   hire.addEventListener("mouseleave", () => { hire.style.setProperty("--mx", "0px"); hire.style.setProperty("--my", "0px"); });
 }
 
-/* ===== Tools strip: repeat the logos so it loops without a gap ===== */
+/* ===== Tools strip: logos turning sideways, that you can grab ===== */
+// It turns on its own. Put a finger (or hold the mouse) on it to grab it:
+// drag to spin it faster, backwards, or hold still to stop it. Let go and it
+// glides, then eases back to its normal turning speed.
 const track = $("#toolsTrack");
 if (track) {
-  track.innerHTML = track.innerHTML.repeat(4);
+  const COPIES = 4;
+  track.innerHTML = track.innerHTML.repeat(COPIES);
   $$(".tool", track).forEach((t, k) => { if (k >= 6) t.setAttribute("aria-hidden", "true"); });
+  $$("img", track).forEach((i) => { i.draggable = false; });
+
+  const strip = track.parentElement;
+  const LOOP_SECONDS = 30;                 // time for one full set of logos to pass
+  let setWidth = 1, auto = 0;              // width of one set of logos, normal speed (px/s)
+  let x = 0, v = 0;                        // position and current speed (px/s)
+  let dragging = false, lastX = 0, lastT = 0, moved = 0, pid = null;
+
+  function measure() {
+    setWidth = track.scrollWidth / COPIES || 1;
+    auto = reduceMotion ? 0 : -setWidth / LOOP_SECONDS;
+    if (!dragging && v === 0) v = auto;
+  }
+  // Keep the position inside one set, so it loops forever without a gap.
+  const wrap = () => { x = ((x % setWidth) - setWidth) % setWidth; };
+
+  let prev = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    prev = now;
+    if (!dragging) {
+      // Glide after a flick, easing back to the normal speed.
+      v += (auto - v) * (1 - Math.exp(-dt * 1.6));
+      x += v * dt;
+    }
+    wrap();
+    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    requestAnimationFrame(frame);
+  }
+
+  strip.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    dragging = true;
+    pid = e.pointerId;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+    moved = 0;
+    v = 0;                                  // holding it still stops it
+    strip.classList.add("grabbing");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - lastX, dtm = Math.max(1, e.timeStamp - lastT);
+    if (moved === 0 && Math.abs(dx) > 3) try { strip.setPointerCapture(pid); } catch (_) {}
+    moved += Math.abs(dx);
+    x += dx;                                // the logos follow the finger / mouse
+    // Smoothed speed of the drag, used for the glide when you let go.
+    v = v * 0.6 + (dx / dtm) * 1000 * 0.4;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+  });
+  function release(e) {
+    if (!dragging || (e && e.pointerId !== pid)) return;
+    dragging = false;
+    pid = null;
+    // If the finger rested before letting go, don't fling.
+    if (e && e.timeStamp - lastT > 120) v = 0;
+    v = Math.max(-4000, Math.min(4000, v));
+    strip.classList.remove("grabbing");
+  }
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);   // e.g. the phone decided to scroll the page
+  strip.addEventListener("lostpointercapture", release);
+
+  measure();
+  v = auto;
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  requestAnimationFrame(frame);
 }
 
 // Make saving the videos a little harder (no right-click menu on them).
